@@ -24,7 +24,7 @@ Free study materials I made while preparing for, and passing, the **AWS Certifie
 
 Each mock is a single HTML file, so there's nothing to install.
 
-- **Online:** open the [mock exams page](https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/) (hosted with GitHub Pages).
+- **Online:** open the [mock exams page](https://RisheDubs.github.io/aws-cloud-practitioner-notes/) (hosted with GitHub Pages).
 - **Offline:** download the `.html` file and open it in any browser.
 
 Features: a countdown timer, an answer grid, question flagging, single-answer and "Select TWO" questions (scored all-or-nothing, like the real exam), shuffled options, and a results breakdown by section with explanations. Your progress is saved in your browser.
