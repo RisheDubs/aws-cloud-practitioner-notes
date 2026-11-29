@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 2 Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact exam-room screen
+   IDEA a printed exam booklet paired with an invigilator's clock
+   PICTURE the live question sheet itself, with the clock and answer grid beside it
+   COLOUR white paper, ink #10131a, prussian #0b4f8a for actions, carmine #c1121f for flags and misses
+   TYPE Literata throughout, tabular figures for the clock
+   LAYOUT laptop: sheet left, clock + grid right; phone: clock bar, sheet, grid below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf2);--mute:light-dark(#5a6170,#9aa3b5);--rule:light-dark(#dfe2e8,#262c38);--panel:light-dark(#f6f7f9,#161b23);--blue:light-dark(#0b4f8a,#6aa8e6);--blueb:light-dark(#e6eef7,#14283d);--red:light-dark(#c1121f,#ff6b74);--redb:light-dark(#fbe9ea,#3a1519);--green:light-dark(#1d7a3e,#5fd08a);--greenb:light-dark(#e5f3ea,#14301f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1;white-space:nowrap}
+.clock small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-bottom:6px}
+.clock.low{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.sheet{border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.qtext{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 18px;font-weight:500}
+.pick{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--blue)}
+.opt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--blue)}
+.opt b{flex:none;width:1.4em}
+.opt.on{border-color:var(--blue);background:var(--blueb)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:space-between}
+.btn{min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--rule);background:var(--panel)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:root[data-theme=dark] .btn.main{color:#0f1217}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{color:#0f1217}}
+.btn.flag[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--redb)}
+.side{display:grid;gap:18px;position:sticky;top:16px}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:16px;background:var(--panel)}
+.panel h2{font-size:17px;margin:0 0 10px}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nav button{min-height:36px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+.nav button.ans{background:var(--blueb);border-color:var(--blue)}
+.nav button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nav button.fl::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--rule)}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.fact{border-top:2px solid var(--ink);padding-top:8px}
+.fact strong{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{color:var(--mute);font-size:14px}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin:4px 0}
+.dlg{border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:18px;background:var(--panel)}
+.big{font-size:clamp(56px,9vw,88px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600}
+.pass{color:var(--green)}.fail{color:var(--red)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:14px;background:var(--rule);border-radius:2px;overflow:hidden;position:relative}
+.row .tr span{display:block;height:100%;background:var(--blue)}
+.row .tr span.w{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{border-top:1px solid var(--rule);padding:16px 0}
+.rv h3{font-size:17px;font-weight:500;margin:4px 0 10px;line-height:1.45}
+.rv ol{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:4px}
+.rv li{padding:6px 10px;border-radius:4px;font-size:15px}
+.rv li.c{background:var(--greenb)}
+.rv li.x{background:var(--redb)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);margin-right:6px;white-space:nowrap}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.tag.no{border-color:var(--red);color:var(--red)}
+.exp{color:var(--mute);margin:0;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.hide{display:none!important}
+@media(max-width:900px){.grid,.res{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.nav{grid-template-columns:repeat(8,minmax(0,1fr))}.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:14px}.bar .btn{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.prog span{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Domain 2 mock exam: Security and Compliance</h1>
+      <p class="sub">60 questions · 83 minutes · single answer and multiple response · CLF-C02 style</p>
+    </div>
+    <div class="clock" id="clock"><small id="clockLbl">Time allowed</small><span id="clockVal">83:00</span></div>
+  </header>
+
+  <!-- START -->
+  <section id="vStart">
+    <div class="grid">
+      <div class="sheet">
+        <p class="qtext">This mock covers everything in Domain 2 of your notes: IAM (users, groups, roles, policies, MFA, root user, audit tools), security and compliance services (Shield, WAF, Network Firewall, Firewall Manager, KMS, CloudHSM, ACM, Secrets Manager, Artifact, GuardDuty, Inspector, Config, Macie, Security Hub, Detective, Access Analyzer, pen testing) and advanced identity (STS, Cognito, Directory Services, IAM Identity Center).</p>
+        <div class="facts">
+          <div class="fact"><strong>60</strong><span>questions</span></div>
+          <div class="fact"><strong>83 min</strong><span>same pace as the real exam</span></div>
+          <div class="fact"><strong>10</strong><span>select-two questions</span></div>
+          <div class="fact"><strong>75%</strong><span>target to pass (45 of 60)</span></div>
+        </div>
+        <ul class="rules">
+          <li>Questions come in mixed order. Difficulty (easy, medium, hard) is shown only on the results page.</li>
+          <li>"Select TWO" questions use checkboxes. As on the real exam, the page won't stop you picking the wrong number, and you only get the mark if both picks are right.</li>
+          <li>No penalty for wrong answers, so answer everything. Flag questions to come back to.</li>
+          <li>When time runs out, the exam submits itself. Your progress is kept if you close the page on this device.</li>
+        </ul>
+        <div class="bar"><span></span><button class="btn main" id="startBtn">Start the exam</button></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>What's covered</h2>
+          <div class="rows" id="coverRows"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="vExam" class="hide">
+    <div class="grid">
+      <div class="sheet">
+        <div class="meta"><span id="qNum"></span><span id="qType"></span><span id="qClock" style="margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap"></span></div>
+        <p class="qtext" id="qText"></p>
+        <ul class="opts" id="qOpts"></ul>
+        <div class="bar">
+          <button class="btn" id="prevBtn">Previous</button>
+          <button class="btn flag" id="flagBtn" aria-pressed="false">Flag for review</button>
+          <button class="btn main" id="nextBtn">Next</button>
+        </div>
+        <div class="dlg hide" id="dlg">
+          <p class="verdict" style="margin:0 0 6px">Submit the exam?</p>
+          <p id="dlgText" style="margin:0 0 12px"></p>
+          <div class="bar" style="margin-top:0"><button class="btn" id="dlgBack">Keep working</button><button class="btn main" id="dlgGo">Submit now</button></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>Answer sheet</h2>
+          <div class="nav" id="nav"></div>
+          <div class="key"><span><i style="background:var(--blueb);border-color:var(--blue)"></i>Answered</span><span><i style="background:var(--red);border-color:var(--red);border-radius:50%"></i>Flagged</span></div>
+          <div class="prog"><span id="progBar" style="width:0"></span></div>
+          <p class="note" id="progTxt" style="margin:8px 0 0"></p>
+        </div>
+        <button class="btn main" id="submitBtn">Review and submit</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="vDone" class="hide">
+    <div class="res">
+      <div>
+        <div class="big" id="rPct"></div>
+        <p class="verdict" id="rVerdict"></p>
+        <p id="rLine" style="margin:4px 0 18px"></p>
+        <div class="panel">
+          <h2>Save your results</h2>
+          <p class="note" style="margin:0 0 10px">Copy a summary of your score and wrong answers (with your picks) to keep in your own error log.</p>
+          <div class="bar" style="margin-top:0;justify-content:flex-start">
+            <button class="btn main" id="copySum">Copy results summary</button>
+            <button class="btn" id="copyCsv">Copy all 60 as CSV</button>
+            <button class="btn" id="retake">Retake</button>
+          </div>
+          <p class="note" id="copyMsg" style="margin:8px 0 0" aria-live="polite"></p>
+          <textarea id="copyBox" class="hide" rows="6" style="width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace" readonly></textarea>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>By difficulty</h2>
+        <div class="rows" id="byDiff"></div>
+        <h2 style="margin-top:20px">By section</h2>
+        <div class="rows" id="bySec"></div>
+        <p class="note" style="margin:12px 0 0">The black tick on each bar marks 75%.</p>
+      </div>
+    </div>
+    <h2 style="font-size:26px;margin:32px 0 0">Review every question</h2>
+    <div class="filters" id="filters">
+      <button class="btn" data-f="wrong" aria-pressed="true">Wrong or blank</button>
+      <button class="btn" data-f="flag" aria-pressed="false">Flagged</button>
+      <button class="btn" data-f="all" aria-pressed="false">All 60</button>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+{
+const SEC={I:"IAM",X:"Security & Compliance",D:"Advanced Identity"};
+const DIF={E:"Easy",M:"Medium",H:"Hard"};
+// [section, difficulty, question, options, correct indexes, explanation]
+const Q=[
+["I","E","Which statement about AWS Identity and Access Management (IAM) is correct?",["IAM is a global service and has no additional charge","IAM must be configured separately in every Region","IAM is billed per IAM user per month","IAM users can only be created by AWS Support"],[0],"IAM is global (one setup for all Regions) and free. You manage it yourself as the customer."],
+["X","E","Which AWS service provides automatic protection against common Layer 3 and Layer 4 DDoS attacks, such as SYN and UDP floods, at no extra cost?",["AWS Shield Standard","AWS Shield Advanced","AWS WAF","Amazon GuardDuty"],[0],"Shield Standard is free and automatic for every AWS customer, protecting against SYN/UDP floods, reflection attacks and other Layer 3/4 attacks."],
+["I","M","A team of 20 developers needs the same set of permissions. What is the BEST way to grant them?",["Create an IAM group, attach a policy to it, and add the developers to the group","Attach the same inline policy to each of the 20 users","Create one IAM user and share its password with the team","Give the developers the root user credentials"],[0],"Assign permissions to groups, not individual users. Every user in the group inherits the group's policies, and you never share credentials."],
+["X","M","A company wants to protect its web application from SQL injection and cross-site scripting (XSS) attacks. Which service should it use?",["AWS WAF","AWS Shield Standard","Amazon Inspector","Security groups"],[0],"AWS WAF is a Layer 7 web application firewall with rules against SQL injection and XSS. Shield covers DDoS; security groups filter by port and IP only."],
+["D","E","A mobile app needs to let millions of customers sign up and sign in, including with \"Login with Google\" or Facebook. Which service should it use?",["Amazon Cognito","AWS IAM users","AWS Directory Service","AWS IAM Identity Center"],[0],"Cognito provides identity for web and mobile app users, including social sign-in. You create users in Cognito instead of IAM users."],
+["I","H","An IAM user is in a group whose policy allows s3:* on a bucket. Another policy attached to the user explicitly denies s3:DeleteObject on the same bucket. What happens when the user tries to delete an object?",["The request is denied, because an explicit Deny always overrides an Allow","The request is allowed, because the group policy allows s3:*","The request is allowed, because group policies take priority over user policies","The result depends on which policy was attached most recently"],[0],"Policy evaluation: everything starts as an implicit deny, an Allow grants access, and an explicit Deny always wins, wherever it's attached."],
+["X","M","Which AWS service lets you create and manage the encryption keys used by services such as Amazon EBS, S3 and RDS?",["AWS Key Management Service (KMS)","AWS Certificate Manager (ACM)","AWS Secrets Manager","Amazon Macie"],[0],"When an AWS service mentions encryption, it's usually KMS: AWS manages the keys for you. ACM is for SSL/TLS certificates; Secrets Manager stores secrets."],
+["I","E","Which statement describes multi-factor authentication (MFA)?",["Signing in with something you know (a password) plus something you have (a device)","Using two different passwords for the same account","Logging in from two different Regions","Sharing one account between two users"],[0],"MFA = password you know + a security device you own. Even if the password is stolen, the account isn't compromised."],
+["X","H","Which TWO benefits does AWS Shield Advanced add compared with Shield Standard? (Select TWO)",["24/7 access to the AWS DDoS Response Team (DRT)","Protection against higher AWS bills caused by usage spikes during a DDoS attack","It is free of charge for every account","It blocks SQL injection attacks by default","It encrypts data at rest in Amazon S3"],[0,1],"Shield Advanced costs $3,000 per month per organization (1-year commitment) and adds the 24/7 DDoS Response Team, protection against sophisticated attacks, and cost protection for DDoS-driven usage spikes. SQL injection is WAF's job."],
+["I","M","An application running on an Amazon EC2 instance needs to read objects from an Amazon S3 bucket. What is the MOST secure way to give it access?",["Attach an IAM role with the required S3 permissions to the instance","Store an IAM user's access keys in a file on the instance","Hard-code the root user's access keys in the application","Make the S3 bucket public"],[0],"Use an IAM role (instance role): the instance gets temporary credentials automatically. Never put long-term access keys on an instance or in code."],
+["D","M","Which AWS service issues temporary, limited-privilege credentials when a user or service assumes an IAM role?",["AWS Security Token Service (STS)","Amazon Cognito","AWS Key Management Service","AWS Secrets Manager"],[0],"STS creates temporary credentials with an expiry period you configure. It sits behind role assumption, identity federation and EC2 instance roles."],
+["X","E","Where can a company download AWS security and compliance reports, such as SOC and PCI reports and ISO certifications, to give to its auditors?",["AWS Artifact","AWS Config","AWS Trusted Advisor","AWS Security Hub"],[0],"AWS Artifact is a self-service portal for AWS compliance documents (Artifact Reports) and agreements (Artifact Agreements)."],
+["I","H","Which TWO tasks can ONLY be performed by the AWS account root user? (Select TWO)",["Closing the AWS account","Changing or canceling the AWS Support plan","Creating an IAM user","Launching an Amazon EC2 instance","Creating an Amazon S3 bucket"],[0,1],"Root-only tasks include changing account settings, closing the account, restoring IAM permissions, changing or canceling the Support plan, registering as a Reserved Instance Marketplace seller, configuring S3 MFA Delete and signing up for GovCloud."],
+["X","M","Which service uses machine learning to detect threats by analyzing AWS CloudTrail events, VPC Flow Logs and DNS logs?",["Amazon GuardDuty","Amazon Inspector","Amazon Macie","AWS Config"],[0],"GuardDuty is intelligent threat discovery: one click to enable, no software to install, and it analyzes CloudTrail, VPC Flow Logs and DNS logs."],
+["I","M","An administrator needs a downloadable report listing every IAM user in the account and the status of their passwords, access keys and MFA devices. Which feature should they use?",["IAM Credentials Report","IAM Access Advisor","IAM Access Analyzer","AWS Trusted Advisor"],[0],"The Credentials Report is account-level: a CSV of all users and their credential status. Access Advisor is per user or role and shows services last used."],
+["X","M","A company needs to find personally identifiable information (PII), such as credit card numbers, stored in its Amazon S3 buckets. Which service should it use?",["Amazon Macie","Amazon GuardDuty","Amazon Inspector","Amazon Detective"],[0],"Macie uses machine learning and pattern matching to discover sensitive data (PII) in S3."],
+["I","M","A security engineer wants to see which AWS services a specific IAM user has permission to use and when each service was last accessed, so unused permissions can be removed. Which tool should they use?",["IAM Access Advisor","IAM Credentials Report","AWS CloudTrail Insights","Amazon GuardDuty"],[0],"Access Advisor (last accessed information) shows service permissions and last use per user or role, supporting least privilege."],
+["X","H","Where can AWS WAF be deployed? (Select TWO)",["Application Load Balancer","Amazon CloudFront","Network Load Balancer","Directly on an EC2 instance","An Amazon S3 bucket"],[0,1],"WAF works at Layer 7 and deploys on ALB, API Gateway and CloudFront (also AppSync and Cognito). The NLB works at Layer 4, so WAF can't attach to it."],
+["D","M","A company wants employees to sign in once and access all the AWS accounts in its AWS Organization plus business applications. What can they reach with that single login through AWS IAM Identity Center? (Select TWO)",["All AWS accounts in the AWS Organization","Business cloud applications such as Salesforce and Microsoft 365","Customer accounts for the company's public mobile app","Physical access to AWS data centers","The AWS account root user of every account"],[0,1],"IAM Identity Center (formerly AWS SSO) gives one login for all accounts in an Organization, business cloud apps, SAML 2.0 apps and EC2 Windows instances. App customers belong in Cognito."],
+["X","E","Data travelling over the network between a user's browser and an Application Load Balancer is called what?",["Data in transit","Data at rest","Archived data","Cached data"],[0],"Data in transit (in motion) moves across a network; protect it with HTTPS/TLS. Data at rest is stored on a device or service."],
+["I","H","Which statement about IAM groups is correct?",["Groups contain users only and cannot contain other groups","Groups can sign in to the AWS Management Console","A user can belong to only one group","Groups can be nested inside other groups"],[0],"Groups hold users only, never other groups. A user can be in several groups, and groups can't sign in."],
+["X","M","A company wants to block requests from specific countries and limit how many requests a single IP address can send to its website. Which service should it use?",["AWS WAF","AWS Shield Standard","Security groups","Network ACLs"],[0],"WAF Web ACL rules support geo-match (block countries) and rate-based rules (count requests per IP). Security groups and NACLs have no country or rate rules."],
+["I","M","A developer needs to run AWS commands from a terminal on their laptop. Which credentials do they need?",["An access key ID and a secret access key","The root user's email address and password","An IAM group name","An SSH key pair for an EC2 instance"],[0],"The CLI and SDKs use access keys (access key ID ≈ username, secret access key ≈ password). Each user manages their own and never shares them."],
+["X","H","Which service manages security rules, such as WAF rules, Shield Advanced protections and VPC security groups, across ALL accounts in an AWS Organization and applies them automatically to new accounts and resources?",["AWS Firewall Manager","AWS Network Firewall","AWS WAF","AWS Shield Advanced"],[0],"Firewall Manager applies security policies (WAF, Shield Advanced, security groups, Network Firewall) across an Organization, including future accounts and new resources."],
+["I","E","Which is a best practice for the AWS account root user?",["Enable MFA on it and avoid using it for everyday tasks","Share its credentials with every administrator","Create root access keys for use with the CLI","Use it for all daily administration work"],[0],"Protect root with MFA, don't create root access keys, and use it only for tasks that require root. AWS now requires MFA on root users."],
+["X","H","A company wants dedicated, single-tenant hardware to generate and store its encryption keys, with full control of the keys and FIPS 140-2 Level 3 compliance. Which service should it use?",["AWS CloudHSM","AWS KMS with AWS managed keys","AWS Certificate Manager","AWS Secrets Manager"],[0],"CloudHSM provisions dedicated tamper-resistant hardware security modules: AWS manages the hardware, you manage the keys. KMS is AWS-managed software for keys."],
+["D","H","A company wants to keep managing its users in its existing on-premises Microsoft Active Directory and let them access AWS without copying the users to AWS. Which option should it use?",["AD Connector","Simple AD","Amazon Cognito user pools","IAM users with the same names"],[0],"AD Connector is a directory gateway (proxy) that sends requests to your on-premises AD; users stay managed on-premises. Simple AD can't connect to an on-premises AD."],
+["X","M","A company wants free public SSL/TLS certificates that renew automatically and can be attached to its Application Load Balancer and CloudFront distribution. Which service should it use?",["AWS Certificate Manager (ACM)","AWS KMS","AWS CloudHSM","AWS Artifact"],[0],"ACM provisions and deploys SSL/TLS certificates for HTTPS. Public certificates are free and auto-renew; it integrates with ELB, CloudFront and API Gateway."],
+["I","H","Which TWO are IAM security best practices? (Select TWO)",["Grant least privilege: only the permissions needed for the task","Use IAM roles with temporary credentials for workloads instead of long-term access keys","Share access keys among team members to reduce the number of users","Use the root user for daily administration","Embed access keys in application source code"],[0,1],"Best practices: least privilege, roles and temporary credentials, MFA, groups for permissions, a strong password policy, key rotation, and auditing with Credentials Report and Access Advisor."],
+["X","M","A company needs to store database passwords and rotate them automatically every 30 days, using an AWS Lambda function, for its Amazon RDS databases. Which service should it use?",["AWS Secrets Manager","AWS Systems Manager Parameter Store","AWS KMS","AWS Certificate Manager"],[0],"Secrets Manager stores secrets, forces rotation every X days and generates new secrets with Lambda, with RDS integration. Parameter Store has no built-in automatic rotation."],
+["I","M","In an IAM policy, which element specifies whether the statement allows or denies access?",["Effect","Action","Principal","Condition"],[0],"A statement has Sid (optional), Effect (Allow or Deny), Principal, Action, Resource and Condition (optional)."],
+["X","M","Which service continually scans Amazon EC2 instances, container images in Amazon ECR and AWS Lambda functions for software vulnerabilities and unintended network exposure?",["Amazon Inspector","Amazon GuardDuty","Amazon Macie","AWS Shield"],[0],"Inspector runs automated security assessments on EC2 (via the SSM agent), ECR images and Lambda functions, against the CVE database, with a risk score."],
+["D","E","Which service was formerly called AWS Single Sign-On (AWS SSO)?",["AWS IAM Identity Center","Amazon Cognito","AWS Directory Service","AWS Security Token Service"],[0],"AWS SSO was renamed IAM Identity Center. It gives one login across AWS accounts and business applications."],
+["X","H","Which TWO types of resources can Amazon Inspector scan? (Select TWO)",["Amazon EC2 instances","Container images in Amazon ECR","Amazon S3 buckets","Amazon RDS databases","Amazon CloudFront distributions"],[0,1],"Inspector covers EC2 instances, ECR container images and Lambda functions only. PII in S3 is Macie's job."],
+["X","M","Which service records configuration changes to AWS resources over time and can alert when a security group allows unrestricted SSH access?",["AWS Config","Amazon GuardDuty","Amazon Inspector","AWS CloudTrail"],[0],"AWS Config records configurations and changes over time and evaluates them against rules (e.g. unrestricted SSH, public buckets), with SNS alerts."],
+["I","M","Which statement describes an IAM inline policy?",["A policy embedded directly in a single user, group or role, and deleted along with it","A policy created and maintained by AWS that you can attach to many identities","A policy attached to an S3 bucket","A policy that applies to every account in an AWS Organization"],[0],"Policy types: AWS managed (made by AWS), customer managed (you write, reusable), inline (embedded in one identity). A bucket policy is resource-based; Organization-wide limits are SCPs."],
+["X","H","A company runs many AWS accounts and wants ONE dashboard that collects security findings from Amazon GuardDuty, Amazon Inspector and Amazon Macie, plus automated security checks across all accounts. Which service should it use?",["AWS Security Hub","Amazon Detective","AWS Trusted Advisor","AWS Artifact"],[0],"Security Hub is the central dashboard that aggregates findings and runs automated security checks across accounts. AWS Config must be enabled first."],
+["X","H","Amazon GuardDuty reports suspicious activity. The security team now needs to investigate the ROOT CAUSE using linked data from VPC Flow Logs, CloudTrail and GuardDuty, with visualizations. Which service should it use?",["Amazon Detective","AWS Security Hub","Amazon Macie","AWS Config"],[0],"GuardDuty, Macie and Security Hub find issues; Detective investigates them, using machine learning and graphs to find the root cause."],
+["I","H","A company wants users in a partner's AWS account to access specific resources in its own account securely, without sharing long-term credentials. What should it use?",["A cross-account IAM role that the partner's users can assume","An IAM user whose access keys are emailed to the partner","The root user credentials of the company's account","A public S3 bucket"],[0],"Cross-account access uses IAM roles: users in the other account assume the role and get temporary credentials through STS."],
+["X","H","Which TWO are data sources that Amazon GuardDuty analyzes by default? (Select TWO)",["VPC Flow Logs","DNS logs","Application source code","The contents of EC2 instance memory","AWS Trusted Advisor reports"],[0,1],"GuardDuty's core inputs are CloudTrail event logs, VPC Flow Logs and DNS logs, with optional protection for EKS, RDS, EBS, Lambda and S3."],
+["X","E","Which service records the API calls made in an AWS account, so a team can find out who deleted a resource and when?",["AWS CloudTrail","Amazon CloudWatch","AWS Config","Amazon Inspector"],[0],"CloudTrail is governance and audit: a history of API calls from the console, SDK, CLI and services. It's enabled by default; if a resource was deleted, check CloudTrail first."],
+["X","M","A healthcare company needs to review and accept the AWS Business Associate Addendum (BAA) for HIPAA. Where can it do this?",["AWS Artifact Agreements","AWS Artifact Reports","AWS Config","AWS Organizations"],[0],"Artifact Agreements let you review, accept and track agreements such as the BAA, for one account or a whole organization. Artifact Reports is for downloading compliance reports."],
+["X","H","Which activity is PROHIBITED when performing penetration testing on AWS?",["Simulating a DDoS attack against your own resources","Testing your own EC2 instances","Testing your Amazon RDS databases","Testing your Amazon API Gateway endpoints"],[0],"Pen testing 8 services (EC2, RDS, Aurora, CloudFront, API Gateway, Lambda, Lightsail, Elastic Beanstalk) is allowed without approval. DoS/DDoS simulation, flooding and DNS zone walking are prohibited."],
+["I","M","Which TWO settings can an IAM password policy enforce? (Select TWO)",["A minimum password length","Preventing users from re-using previous passwords","The brand of MFA device users must buy","The Region users must sign in from","The maximum number of S3 buckets per user"],[0,1],"A password policy can set minimum length, require character types, allow users to change their password, force expiry and prevent reuse."],
+["X","M","Which service protects an entire Amazon VPC from network threats, from Layer 3 to Layer 7, in any direction (VPC to VPC, inbound and outbound internet)?",["AWS Network Firewall","AWS WAF","AWS Shield Standard","Security groups"],[0],"Network Firewall protects the whole VPC at Layers 3–7, including traffic to and from Direct Connect and Site-to-Site VPN."],
+["D","M","A company wants a fully managed Microsoft Active Directory running in AWS, with its users managed in AWS, MFA support, and a trust relationship with its on-premises AD. Which option fits?",["AWS Managed Microsoft AD","AD Connector","Simple AD","Amazon Cognito"],[0],"AWS Managed Microsoft AD is your own AD in AWS: users are managed locally in AWS, it supports MFA, and it can set up a trust with on-premises AD."],
+["X","H","Which TWO are encrypted automatically by default, according to the course? (Select TWO)",["AWS CloudTrail logs","Data in Amazon S3 Glacier","Amazon EBS volumes","Amazon RDS databases","Amazon EFS file systems"],[0,1],"CloudTrail logs, S3 Glacier and Storage Gateway are encrypted automatically. EBS, RDS, EFS and Redshift are opt-in (S3 also encrypts new objects by default with SSE-S3 since 2023)."],
+["I","M","Under the shared responsibility model for IAM, which is the CUSTOMER's responsibility?",["Managing users, groups, roles and policies, enabling MFA and rotating keys","Securing AWS's global network infrastructure","Performing compliance validation of the IAM service","Running configuration and vulnerability analysis of AWS's own systems"],[0],"AWS handles the infrastructure, configuration and vulnerability analysis, and compliance validation. You handle users, groups, roles, policies, MFA, key rotation and reviewing permissions."],
+["X","H","A company wants to know when any Amazon S3 bucket, IAM role or KMS key in its account can be accessed by an entity OUTSIDE its AWS Organization. Which feature should it use?",["IAM Access Analyzer, with the Organization as the zone of trust","IAM Access Advisor","IAM Credentials Report","Amazon Macie"],[0],"IAM Access Analyzer finds resources shared externally (S3, IAM roles, KMS keys, Lambda, SQS, Secrets Manager). Access from outside the zone of trust creates findings."],
+["D","H","Which TWO are common uses of AWS Security Token Service (STS)? (Select TWO)",["Identity federation, giving externally managed users temporary access to AWS","Cross-account access by assuming IAM roles","Storing and rotating database passwords","Encrypting objects in Amazon S3","Scanning EC2 instances for vulnerabilities"],[0,1],"STS use cases: identity federation, IAM roles for cross-account or same-account access, and IAM roles for EC2. Passwords are Secrets Manager, encryption is KMS, scanning is Inspector."],
+["X","M","Which is a SHARED control, where AWS and the customer each have responsibilities?",["Patch management","Physical security of data centers","Classifying the customer's data","Decommissioning AWS storage devices"],[0],"Shared controls: patch management, configuration management, and awareness and training. AWS patches its infrastructure; you patch your guest OS and apps. Re-test from your error log (Q077)."],
+["I","E","In which format are IAM policies written?",["JSON","YAML","XML","CSV"],[0],"IAM policies are JSON documents with Version, optional Id, and one or more Statements."],
+["X","M","Under the shared responsibility model, who is responsible for configuring the AWS WAF rules that protect a customer's web application?",["The customer","AWS","The AWS DDoS Response Team","AWS Artifact"],[0],"AWS provides WAF; configuring its rules (and security groups, NACLs, encryption settings) is the customer's job, which is security IN the cloud."],
+["X","H","A company needs to create its own encryption key in AWS KMS, define its rotation policy and be able to enable or disable it. Which type of KMS key should it use?",["Customer managed key","AWS managed key","AWS owned key","An ACM public certificate"],[0],"Customer managed keys are created, managed and used by you, with rotation, enable/disable and bring-your-own-key options. AWS managed keys (aws/s3, aws/ebs) are managed by AWS for you."],
+["I","E","A developer wants to call AWS services from inside a Python application's code. What should they use?",["The AWS SDK for Python","The AWS Management Console","An IAM group","AWS Artifact"],[0],"SDKs are language libraries (Python, JavaScript, Java, .NET, Go and more) embedded in your application. The AWS CLI itself is built on the Python SDK."],
+["X","M","Which entity should a customer contact to report that AWS resources are being used for spam, port scanning or DDoS attacks against them?",["The AWS Trust & Safety (Abuse) team","AWS Artifact","AWS Marketplace","The AWS Well-Architected team"],[0],"Report abusive or illegal use of AWS resources (spam, port scanning, DoS/DDoS, intrusion attempts, malware, objectionable content) to the AWS abuse team via the abuse form or abuse@amazonaws.com."],
+["D","M","Which AWS Directory Service option is a standalone AD-compatible directory that CANNOT be joined with an on-premises Active Directory?",["Simple AD","AWS Managed Microsoft AD","AD Connector","IAM Identity Center"],[0],"Simple AD is an AD-compatible managed directory on AWS that can't be joined with on-premises AD. Managed Microsoft AD supports trusts; AD Connector proxies to on-premises AD."],
+["I","E","Which is an example of a virtual MFA device?",["An authenticator app, such as Google Authenticator, on a smartphone","A YubiKey U2F security key","A Gemalto hardware key fob","An IAM Access Analyzer finding"],[0],"Virtual MFA devices are phone apps (Google Authenticator, Authy). YubiKey is a U2F security key; Gemalto is a hardware key fob."],
+["X","M","A company wants a report of which compliance standards AWS meets, AND a way to track its OWN resources' compliance with rules such as 'all EBS volumes must be encrypted'. Which services cover these two needs, in that order?",["AWS Artifact, then AWS Config","AWS Config, then AWS Artifact","Amazon Inspector, then AWS Artifact","AWS Security Hub, then Amazon Macie"],[0],"Artifact gives AWS's own compliance reports (SOC, PCI, ISO). Config evaluates your resources against rules over time."],
+["I","H","An IAM user belongs to two groups. Group A allows ec2:StartInstances. Group B has no EC2 permissions at all. No other policies apply. Can the user start EC2 instances?",["Yes, because the user inherits the Allow from Group A, and nothing explicitly denies it","No, because Group B doesn't allow it","No, because users in multiple groups get only the permissions common to all their groups","Only if the root user approves each request"],[0],"Permissions from all of a user's groups add up. With an Allow in Group A and no explicit Deny anywhere, the action is allowed. Missing permissions in Group B are just an implicit deny, which an Allow overrides."]
+];
+// shuffle each question's options with a fixed seed so letters are stable between visits
+{let s=20261123;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(const q of Q){const ord=q[3].map((o,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
+q[3]=ord.map(k=>q[3][k]);q[4]=q[4].map(c=>ord.indexOf(c)).sort()}}
+const N=Q.length,LIM=83*60*1000,KEY="d2mock-v1";
+const L=i=>"ABCDE"[i];
+const $=id=>document.getElementById(id);
+let st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.phase)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+const fmt=ms=>{ms=Math.max(0,ms);const t=Math.round(ms/1000);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const right=i=>{const a=(st.ans[i]||[]).slice().sort(),c=Q[i][4];return a.length===c.length&&a.every((v,k)=>v===c[k])};
+const multi=i=>Q[i][4].length>1;
+
+function cover(){
+  const rows=Object.keys(SEC).map(k=>{const n=Q.filter(q=>q[0]===k).length;return `<div class="row"><span>${SEC[k]}</span><div class="tr"><span style="width:${n/N*100*2.6}%"></span></div><span class="v">${n} q</span></div>`});
+  $("coverRows").innerHTML=rows.join("");
+}
+function show(v){for(const x of ["vStart","vExam","vDone"])$(x).classList.toggle("hide",x!==v)}
+function renderQ(){
+  const i=st.cur,q=Q[i],m=multi(i),a=st.ans[i]||[];
+  $("qNum").textContent=`Question ${i+1} of ${N}`;
+  $("qType").innerHTML=m?'<span class="pick">Select TWO</span>':"Select ONE";
+  $("qText").textContent=q[2];
+  $("qOpts").innerHTML=q[3].map((o,k)=>`<li><label class="opt${a.includes(k)?" on":""}"><input type="${m?"checkbox":"radio"}" name="o" id="o${k}" value="${k}"${a.includes(k)?" checked":""}><b>${L(k)}.</b><span></span></label></li>`).join("");
+  [...$("qOpts").querySelectorAll("span")].forEach((s,k)=>s.textContent=q[3][k]);
+  $("flagBtn").setAttribute("aria-pressed",!!st.flag[i]);
+  $("flagBtn").textContent=st.flag[i]?"Flagged":"Flag for review";
+  $("prevBtn").disabled=i===0;
+  $("nextBtn").textContent=i===N-1?"Review and submit":"Next";
+  $("dlg").classList.add("hide");
+  renderNav();
+}
+function renderNav(){
+  $("nav").innerHTML=Q.map((q,i)=>`<button data-i="${i}" class="${(st.ans[i]||[]).length?"ans":""} ${st.flag[i]?"fl":""} ${i===st.cur?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  const n=Object.values(st.ans).filter(a=>a.length).length;
+  $("progBar").style.width=n/N*100+"%";
+  $("progTxt").textContent=`${n} of ${N} answered · ${Object.values(st.flag).filter(Boolean).length} flagged`;
+}
+function tick(){
+  if(st.phase==="exam"){
+    const left=st.end-Date.now();
+    $("clockLbl").textContent="Time left";
+    $("clockVal").textContent=fmt(left);
+    $("clock").classList.toggle("low",left<10*60*1000);$("qClock").textContent=fmt(left)+" left";$("qClock").style.color=left<10*60*1000?"var(--red)":"";
+    if(left<=0)finish();
+  }else if(st.phase==="done"){
+    $("clockLbl").textContent="Time used";$("clockVal").textContent=fmt(st.fin-st.start);$("clock").classList.remove("low");
+  }else{$("clockLbl").textContent="Time allowed";$("clockVal").textContent="83:00"}
+}
+function ask(){
+  const un=Q.map((q,i)=>i).filter(i=>!(st.ans[i]||[]).length),fl=Q.map((q,i)=>i).filter(i=>st.flag[i]);
+  $("dlgText").textContent=(un.length?`${un.length} unanswered (${un.slice(0,12).map(i=>i+1).join(", ")}${un.length>12?"…":""}). `:"Every question is answered. ")+(fl.length?`${fl.length} flagged (${fl.map(i=>i+1).join(", ")}).`:"Nothing flagged.")+" Blank answers count as wrong.";
+  $("dlg").classList.remove("hide");
+}
+function finish(){st.phase="done";st.fin=Math.min(Date.now(),st.end);save();results();tick()}
+function bar(label,c,t){const p=t?c/t*100:0;return `<div class="row"><span>${label}</span><div class="tr"><span class="${p<75?"w":""}" style="width:${p}%"></span><i class="mark" style="left:75%"></i></div><span class="v">${c}/${t}</span></div>`}
+function results(){
+  show("vDone");
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,p=Math.round(c/N*100);
+  $("rPct").textContent=p+"%";
+  $("rVerdict").innerHTML=p>=75?'<span class="pass">On track to pass</span>':'<span class="fail">Below the 75% target</span>';
+  $("rLine").textContent=`${c} of ${N} correct · time used ${fmt(st.fin-st.start)} of 83:00`;
+  $("byDiff").innerHTML=["E","M","H"].map(d=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===d);return bar(DIF[d],ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  $("bySec").innerHTML=Object.keys(SEC).map(s=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][0]===s);return bar(SEC[s],ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  for(const b of $("filters").children)b.setAttribute("aria-pressed",b.dataset.f===st.filt);
+  const ix=Q.map((q,i)=>i).filter(i=>st.filt==="all"||(st.filt==="flag"?st.flag[i]:!ok[i]));
+  $("review").innerHTML=ix.length?ix.map(i=>{const q=Q[i],a=st.ans[i]||[];return `<article class="rv"><div><span class="tag ${ok[i]?"ok":"no"}">${ok[i]?"Correct":a.length?"Wrong":"Blank"}</span><span class="tag">Q${i+1}</span><span class="tag">${DIF[q[1]]}</span><span class="tag">${SEC[q[0]]}</span>${multi(i)?'<span class="tag">Select TWO</span>':""}${st.flag[i]?'<span class="tag no">Flagged</span>':""}</div><h3 data-t="${i}"></h3><ol>${q[3].map((o,k)=>`<li class="${q[4].includes(k)?"c":a.includes(k)?"x":""}" data-o="${i}-${k}"></li>`).join("")}</ol><p class="exp" data-e="${i}"></p></article>`}).join(""):'<p class="note">Nothing here.</p>';
+  for(const h of $("review").querySelectorAll("[data-t]"))h.textContent=Q[h.dataset.t][2];
+  for(const li of $("review").querySelectorAll("[data-o]")){const [i,k]=li.dataset.o.split("-").map(Number),a=st.ans[i]||[];li.textContent=`${L(k)}. ${Q[i][3][k]}${Q[i][4].includes(k)?"  (correct)":""}${a.includes(k)?"  (your pick)":""}`}
+  for(const e of $("review").querySelectorAll("[data-e]"))e.textContent=Q[e.dataset.e][5];
+}
+function summary(){
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,d=new Date(st.fin).toISOString().slice(0,10);
+  const by=k=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===k);return `${DIF[k]} ${ix.filter(i=>ok[i]).length}/${ix.length}`};
+  const wr=Q.map((q,i)=>i).filter(i=>!ok[i]).map(i=>`Q${i+1} [${DIF[Q[i][1]]}, ${SEC[Q[i][0]]}]: picked ${(st.ans[i]||[]).map(L).join(",")||"blank"}, answer ${Q[i][4].map(L).join(",")}`);
+  return `Domain 2 mock exam (Security & Compliance), ${d}\nScore ${c}/${N} (${Math.round(c/N*100)}%), time used ${fmt(st.fin-st.start)} of 83:00\n${by("E")} · ${by("M")} · ${by("H")}\nWrong or blank (${wr.length}):\n${wr.join("\n")}`;
+}
+function csv(){
+  const e=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const h="Q#,Section,Difficulty,Type,Question,A,B,C,D,E,Answer,My choice,Result,Explanation";
+  return h+"\n"+Q.map((q,i)=>[i+1,q[0]&&SEC[q[0]],DIF[q[1]],multi(i)?"Select TWO":"Single",q[2],...[0,1,2,3,4].map(k=>q[3][k]||""),q[4].map(L).join(","),(st.ans[i]||[]).map(L).join(","),right(i)?"Correct":"Wrong",q[5]].map(e).join(",")).join("\n");
+}
+async function copy(t,msg){
+  try{await navigator.clipboard.writeText(t);$("copyMsg").textContent=msg;$("copyBox").classList.add("hide")}
+  catch(err){$("copyBox").value=t;$("copyBox").classList.remove("hide");$("copyBox").select();$("copyMsg").textContent="Your browser blocked copying, so the text is in the box below: select it and copy."}
+}
+
+$("startBtn").onclick=()=>{st={phase:"exam",cur:0,ans:{},flag:{},start:Date.now(),end:Date.now()+LIM,fin:0,filt:"wrong"};save();show("vExam");renderQ();tick()};
+$("qOpts").onchange=e=>{const k=+e.target.value,i=st.cur;if(multi(i)){const a=new Set(st.ans[i]||[]);e.target.checked?a.add(k):a.delete(k);st.ans[i]=[...a].sort()}else st.ans[i]=[k];save();for(const l of $("qOpts").querySelectorAll(".opt"))l.classList.toggle("on",l.querySelector("input").checked);renderNav()};
+$("prevBtn").onclick=()=>{if(st.cur>0){st.cur--;save();renderQ()}};
+$("nextBtn").onclick=()=>{if(st.cur<N-1){st.cur++;save();renderQ()}else ask()};
+$("flagBtn").onclick=()=>{st.flag[st.cur]=!st.flag[st.cur];save();renderQ()};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){st.cur=+b.dataset.i;save();renderQ();if(innerWidth<900)$("qText").scrollIntoView({block:"center"})}};
+$("submitBtn").onclick=()=>{renderQ();ask();$("dlg").scrollIntoView({block:"nearest"})};
+$("dlgBack").onclick=()=>$("dlg").classList.add("hide");
+$("dlgGo").onclick=finish;
+$("filters").onclick=e=>{const b=e.target.closest("button");if(b){st.filt=b.dataset.f;save();results()}};
+$("copySum").onclick=()=>copy(summary(),"Summary copied. Paste it into the chat.");
+$("copyCsv").onclick=()=>copy(csv(),"CSV copied: all 60 questions with your choices.");
+$("retake").onclick=()=>{st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};save();show("vStart");tick()};
+
+cover();
+if(st.phase==="exam"){if(Date.now()>=st.end)finish();else{show("vExam");renderQ()}}
+else if(st.phase==="done")results();
+else show("vStart");
+tick();
+const timer=setInterval(tick,1000);
+}
+</script>
+</body>
+</html>

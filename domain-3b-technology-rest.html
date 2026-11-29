@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3B Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact exam-room screen
+   IDEA a printed exam booklet paired with an invigilator's clock
+   PICTURE the live question sheet itself, with the clock and answer grid beside it
+   COLOUR white paper, ink #10131a, prussian #0b4f8a for actions, carmine #c1121f for flags and misses
+   TYPE Literata throughout, tabular figures for the clock
+   LAYOUT laptop: sheet left, clock + grid right; phone: clock bar, sheet, grid below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf2);--mute:light-dark(#5a6170,#9aa3b5);--rule:light-dark(#dfe2e8,#262c38);--panel:light-dark(#f6f7f9,#161b23);--blue:light-dark(#0b4f8a,#6aa8e6);--blueb:light-dark(#e6eef7,#14283d);--red:light-dark(#c1121f,#ff6b74);--redb:light-dark(#fbe9ea,#3a1519);--green:light-dark(#1d7a3e,#5fd08a);--greenb:light-dark(#e5f3ea,#14301f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1;white-space:nowrap}
+.clock small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-bottom:6px}
+.clock.low{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.sheet{border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.qtext{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 18px;font-weight:500}
+.pick{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--blue)}
+.opt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--blue)}
+.opt b{flex:none;width:1.4em}
+.opt.on{border-color:var(--blue);background:var(--blueb)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:space-between}
+.btn{min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--rule);background:var(--panel)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:root[data-theme=dark] .btn.main{color:#0f1217}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{color:#0f1217}}
+.btn.flag[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--redb)}
+.side{display:grid;gap:18px;position:sticky;top:16px}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:16px;background:var(--panel)}
+.panel h2{font-size:17px;margin:0 0 10px}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nav button{min-height:36px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+.nav button.ans{background:var(--blueb);border-color:var(--blue)}
+.nav button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nav button.fl::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--rule)}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.fact{border-top:2px solid var(--ink);padding-top:8px}
+.fact strong{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{color:var(--mute);font-size:14px}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin:4px 0}
+.dlg{border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:18px;background:var(--panel)}
+.big{font-size:clamp(56px,9vw,88px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600}
+.pass{color:var(--green)}.fail{color:var(--red)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:14px;background:var(--rule);border-radius:2px;overflow:hidden;position:relative}
+.row .tr span{display:block;height:100%;background:var(--blue)}
+.row .tr span.w{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{border-top:1px solid var(--rule);padding:16px 0}
+.rv h3{font-size:17px;font-weight:500;margin:4px 0 10px;line-height:1.45}
+.rv ol{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:4px}
+.rv li{padding:6px 10px;border-radius:4px;font-size:15px}
+.rv li.c{background:var(--greenb)}
+.rv li.x{background:var(--redb)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);margin-right:6px;white-space:nowrap}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.tag.no{border-color:var(--red);color:var(--red)}
+.exp{color:var(--mute);margin:0;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.hide{display:none!important}
+@media(max-width:900px){.grid,.res{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.nav{grid-template-columns:repeat(8,minmax(0,1fr))}.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:14px}.bar .btn{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.prog span{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Domain 3 mock exam: services and architecture</h1>
+      <p class="sub">60 questions · 83 minutes · single answer and multiple response · CLF-C02 style</p>
+    </div>
+    <div class="clock" id="clock"><small id="clockLbl">Time allowed</small><span id="clockVal">83:00</span></div>
+  </header>
+
+  <!-- START -->
+  <section id="vStart">
+    <div class="grid">
+      <div class="sheet">
+        <p class="qtext">This mock covers the rest of Domain 3 in your notes: Other Compute (containers, Lambda, Batch, Lightsail), Deploying & Managing (CloudFormation, CDK, Beanstalk, Code* tools, Systems Manager), Global Infrastructure (Route 53, CloudFront, Global Accelerator, Outposts, Wavelength), Cloud Integration (SQS, SNS, Kinesis, MQ), Cloud Monitoring (CloudWatch, EventBridge, CloudTrail, X-Ray, Health Dashboard), VPC, Machine Learning and Other AWS Services (DR, migration, Backup, Step Functions). Several questions re-test mistakes from your Error Log.</p>
+        <div class="facts">
+          <div class="fact"><strong>60</strong><span>questions</span></div>
+          <div class="fact"><strong>83 min</strong><span>same pace as the real exam</span></div>
+          <div class="fact"><strong>10</strong><span>select-two questions</span></div>
+          <div class="fact"><strong>75%</strong><span>target to pass (45 of 60)</span></div>
+        </div>
+        <ul class="rules">
+          <li>Questions come in mixed order. Difficulty (easy, medium, hard) is shown only on the results page.</li>
+          <li>"Select TWO" questions use checkboxes. As on the real exam, the page won't stop you picking the wrong number, and you only get the mark if both picks are right.</li>
+          <li>No penalty for wrong answers, so answer everything. Flag questions to come back to.</li>
+          <li>When time runs out, the exam submits itself. Your progress is kept if you close the page on this device.</li>
+        </ul>
+        <div class="bar"><span></span><button class="btn main" id="startBtn">Start the exam</button></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>What's covered</h2>
+          <div class="rows" id="coverRows"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="vExam" class="hide">
+    <div class="grid">
+      <div class="sheet">
+        <div class="meta"><span id="qNum"></span><span id="qType"></span><span id="qClock" style="margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap"></span></div>
+        <p class="qtext" id="qText"></p>
+        <ul class="opts" id="qOpts"></ul>
+        <div class="bar">
+          <button class="btn" id="prevBtn">Previous</button>
+          <button class="btn flag" id="flagBtn" aria-pressed="false">Flag for review</button>
+          <button class="btn main" id="nextBtn">Next</button>
+        </div>
+        <div class="dlg hide" id="dlg">
+          <p class="verdict" style="margin:0 0 6px">Submit the exam?</p>
+          <p id="dlgText" style="margin:0 0 12px"></p>
+          <div class="bar" style="margin-top:0"><button class="btn" id="dlgBack">Keep working</button><button class="btn main" id="dlgGo">Submit now</button></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>Answer sheet</h2>
+          <div class="nav" id="nav"></div>
+          <div class="key"><span><i style="background:var(--blueb);border-color:var(--blue)"></i>Answered</span><span><i style="background:var(--red);border-color:var(--red);border-radius:50%"></i>Flagged</span></div>
+          <div class="prog"><span id="progBar" style="width:0"></span></div>
+          <p class="note" id="progTxt" style="margin:8px 0 0"></p>
+        </div>
+        <button class="btn main" id="submitBtn">Review and submit</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="vDone" class="hide">
+    <div class="res">
+      <div>
+        <div class="big" id="rPct"></div>
+        <p class="verdict" id="rVerdict"></p>
+        <p id="rLine" style="margin:4px 0 18px"></p>
+        <div class="panel">
+          <h2>Save your results</h2>
+          <p class="note" style="margin:0 0 10px">Copy a summary of your score and wrong answers (with your picks) to keep in your own error log.</p>
+          <div class="bar" style="margin-top:0;justify-content:flex-start">
+            <button class="btn main" id="copySum">Copy results summary</button>
+            <button class="btn" id="copyCsv">Copy all 60 as CSV</button>
+            <button class="btn" id="retake">Retake</button>
+          </div>
+          <p class="note" id="copyMsg" style="margin:8px 0 0" aria-live="polite"></p>
+          <textarea id="copyBox" class="hide" rows="6" style="width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace" readonly></textarea>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>By difficulty</h2>
+        <div class="rows" id="byDiff"></div>
+        <h2 style="margin-top:20px">By section</h2>
+        <div class="rows" id="bySec"></div>
+        <p class="note" style="margin:12px 0 0">The black tick on each bar marks 75%.</p>
+      </div>
+    </div>
+    <h2 style="font-size:26px;margin:32px 0 0">Review every question</h2>
+    <div class="filters" id="filters">
+      <button class="btn" data-f="wrong" aria-pressed="true">Wrong or blank</button>
+      <button class="btn" data-f="flag" aria-pressed="false">Flagged</button>
+      <button class="btn" data-f="all" aria-pressed="false">All 60</button>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+{
+const SEC={O:"Other Compute",P:"Deploying & Managing",G:"Global Infrastructure",I:"Cloud Integration",W:"Cloud Monitoring",V:"VPC",A:"Machine Learning",X:"Other AWS Services"};
+const DIF={E:"Easy",M:"Medium",H:"Hard"};
+// [section, difficulty, question, options, correct indexes, explanation]
+const Q=[
+["O","E","A company wants to run containers without provisioning or managing servers, paying only for the vCPU and memory its containers use. Which service should it use?",["AWS Fargate","Amazon EC2 Dedicated Hosts","Amazon Lightsail","AWS Outposts"],[0],"Fargate is serverless containers: you set CPU and RAM, AWS runs them, and you pay for the vCPU and memory allocated."],
+["P","E","Which service lets a company describe its AWS infrastructure in a JSON or YAML template and create it the same way in many Regions and accounts?",["AWS CloudFormation","AWS CodeDeploy","Amazon CloudWatch","AWS Systems Manager"],[0],"CloudFormation is infrastructure as code: a declarative template creates a stack of resources in the right order, repeatable across Regions and accounts."],
+["G","E","Which AWS service is a managed DNS service that can also register domain names and run health checks?",["Amazon Route 53","Amazon CloudFront","AWS Global Accelerator","Elastic Load Balancing"],[0],"Route 53 is AWS's global managed DNS: domain registration, routing policies and health checks."],
+["I","E","A web tier sends video-processing jobs to a worker tier. The company wants to decouple the tiers so each can scale on its own, with messages waiting until a worker processes them. Which service should it use?",["Amazon SQS","Amazon SNS","Amazon CloudFront","AWS Step Functions"],[0],"SQS is a message queue: producers send, consumers poll, and messages wait (4 days by default, up to 14) until processed and deleted."],
+["W","M","Which TWO actions can an Amazon CloudWatch alarm trigger directly? (Select TWO)",["Send a notification through Amazon SNS","Stop, reboot or recover an EC2 instance","Patch the instance's operating system","Rotate a database password","Create new IAM users"],[0,1],"Alarm actions: Auto Scaling (change desired count), EC2 actions (stop, terminate, reboot, recover) and SNS notifications. Patching is Systems Manager; password rotation is Secrets Manager."],
+["V","E","Within a VPC, what is a subnet tied to?",["A single Availability Zone","A whole AWS Region","Every Region in the account","An AWS Organization"],[0],"A VPC is Regional; each subnet sits in one AZ and can be public or private."],
+["A","E","A company wants to detect faces, objects and inappropriate content in images uploaded by users. Which service should it use?",["Amazon Rekognition","Amazon Textract","Amazon Comprehend","Amazon Polly"],[0],"Rekognition analyzes images and video: objects, people, text, faces, celebrities and content moderation."],
+["X","E","A company wants to give remote employees managed Windows desktops in the cloud, replacing its on-premises VDI. Which service should it use?",["Amazon WorkSpaces","Amazon AppStream 2.0","Amazon Lightsail","AWS Outposts"],[0],"WorkSpaces is Desktop as a Service: full Windows or Linux desktops that replace on-premises VDI. AppStream streams a single app to a browser."],
+["O","M","A team needs a private, fully managed registry on AWS to store the Docker images that its Amazon EKS clusters pull. Which service should it use?",["Amazon ECR","AWS CodeArtifact","Docker Hub","Amazon S3 Glacier"],[0],"ECR is AWS's private container image registry for ECS, EKS and Fargate. CodeArtifact stores code packages (npm, pip, Maven). Re-test from your error log (Q037)."],
+["P","E","With AWS Elastic Beanstalk, what is the developer responsible for?",["Only the application code","Capacity provisioning and load balancing","Operating system configuration and patching","Health monitoring of the instances"],[0],"Beanstalk is PaaS: it handles OS config, deployment, capacity, load balancing, auto scaling and health monitoring. Only the code is yours."],
+["G","E","A company wants to cache images and videos at edge locations close to users worldwide to improve load times. Which service should it use?",["Amazon CloudFront","AWS Global Accelerator","S3 Cross-Region Replication","Amazon Route 53"],[0],"CloudFront is AWS's CDN: it caches content at hundreds of edge locations and also helps against DDoS (with Shield and WAF)."],
+["I","E","Which service collects and processes real-time streaming data, such as website click streams and IoT telemetry, at large scale?",["Amazon Kinesis","Amazon SQS","Amazon MQ","AWS Batch"],[0],"For the exam: Kinesis = real-time big data streaming. Amazon Data Firehose (formerly Kinesis Data Firehose) loads streams into S3, Redshift and more."],
+["W","M","A company wants to monitor the memory (RAM) usage of its EC2 instances in CloudWatch. What must it do?",["Install the CloudWatch agent and publish memory as a custom metric","Nothing, because RAM is a default EC2 metric","Enable EC2 Detailed Monitoring","Turn on AWS CloudTrail"],[0],"Default EC2 metrics include CPU, network and status checks, but not RAM. Use the CloudWatch agent (with IAM permissions) to push memory as a custom metric. Detailed Monitoring only changes the interval to 1 minute."],
+["V","M","Instances in a private subnet need to download software updates from the internet, but must not be reachable from the internet. What should the company use?",["A NAT Gateway in a public subnet","An Internet Gateway route in the private subnet","A VPC Peering connection","AWS Direct Connect"],[0],"A NAT Gateway (AWS-managed) lets private-subnet instances reach the internet while staying private. Routing a subnet to the IGW makes it public."],
+["A","E","An app needs to read text aloud to users in a lifelike voice. Which service should it use?",["Amazon Polly","Amazon Transcribe","Amazon Translate","Amazon Lex"],[0],"Polly = text to speech (the parrot that speaks). Transcribe = speech to text; Lex = chatbots; Translate = languages."],
+["X","M","A company keeps only its core database replicated in AWS. In a disaster, it quickly starts the rest of its application servers around it. Which disaster recovery strategy is this?",["Pilot Light","Backup and Restore","Warm Standby","Multi-Site (Hot-Site)"],[0],"Pilot Light keeps only the core functions (e.g. the database) running, ready to scale. Warm Standby runs a full scaled-down copy; Multi-Site runs a full-size copy."],
+["O","M","A company has a data-processing script that takes 45 minutes to run. Which service can NOT run it as a single invocation?",["AWS Lambda","AWS Batch","Amazon ECS on Fargate","Amazon EC2"],[0],"A Lambda invocation can run for at most 15 minutes. Batch, ECS/Fargate and EC2 have no such limit."],
+["P","M","Which TWO statements about the AWS Cloud Development Kit (CDK) are correct? (Select TWO)",["You define infrastructure in programming languages such as Python or TypeScript","Your code is synthesized into a CloudFormation template that is then deployed","CDK only supports YAML files","CDK deploys resources without using CloudFormation","CDK is a monitoring service for applications"],[0,1],"CDK lets you write infrastructure in JavaScript/TypeScript, Python, Java, .NET or Go; it's compiled into a CloudFormation template and deployed by CloudFormation."],
+["G","M","A company wants its domain example.com to point to an Application Load Balancer. Which Route 53 record type maps a hostname directly to an AWS resource like this?",["Alias record","A record","AAAA record","CNAME record"],[0],"Alias records map a hostname to an AWS resource (ELB, CloudFront, S3, RDS...). A = IPv4, AAAA = IPv6, CNAME = hostname to another hostname."],
+["I","M","When an order is placed, a company wants ONE message to be delivered to an email address, an SQS queue and a Lambda function at the same time. Which service should it use?",["Amazon SNS","Amazon SQS","Amazon Kinesis","Amazon MQ"],[0],"SNS is pub/sub: publish to one topic and every subscriber (email, SMS, SQS, Lambda, HTTP) gets every message. Sending SNS to several SQS queues is the fan-out pattern."],
+["W","E","Which service can run an AWS Lambda function every hour on a schedule, or react when the root user signs in?",["Amazon EventBridge","AWS CloudTrail","AWS X-Ray","AWS Config"],[0],"EventBridge (formerly CloudWatch Events) runs schedules (cron) and event-pattern rules that route events to targets like Lambda, SNS or SQS."],
+["V","M","A company needs Amazon EC2 instances in a private subnet to access Amazon S3 without going over the internet and without a NAT Gateway. What should it use?",["A VPC Gateway Endpoint for S3","An Internet Gateway","AWS Direct Connect","A Site-to-Site VPN"],[0],"VPC Endpoints give private access to AWS services. Gateway endpoints support only S3 and DynamoDB; interface endpoints (ENIs) cover most services."],
+["A","E","A company wants to analyze thousands of customer emails to find out whether customers are happy or unhappy, and pull out key phrases. Which service should it use?",["Amazon Comprehend","Amazon Rekognition","Amazon Textract","Amazon Kendra"],[0],"Comprehend is natural language processing: language, key phrases, entities, sentiment, and grouping text by topic."],
+["X","M","A company moves an application from its own servers to AWS Elastic Beanstalk without rewriting the code, gaining some managed-platform benefits. Which migration strategy is this?",["Replatform","Rehost","Refactor","Repurchase"],[0],"Replatform (lift and reshape) keeps the core architecture but uses some cloud optimizations, such as Beanstalk or RDS. Re-test from your error log (Q096)."],
+["O","M","A developer wants to expose AWS Lambda functions to mobile apps as a secure REST API with throttling and API keys. Which service should they use?",["Amazon API Gateway","Elastic Load Balancing","AWS Step Functions","Amazon CloudFront"],[0],"API Gateway creates, publishes, secures and monitors REST and WebSocket APIs. Classic serverless pattern: client > API Gateway > Lambda > DynamoDB. Re-test from your error log (Q040)."],
+["P","H","Which TWO services work with BOTH AWS and on-premises servers (hybrid)? (Select TWO)",["AWS CodeDeploy","AWS Systems Manager","AWS Elastic Beanstalk","AWS CloudFormation","Amazon Lightsail"],[0,1],"CodeDeploy and Systems Manager manage EC2 and on-premises servers (with their agents). CloudFormation and Beanstalk are AWS-only."],
+["G","H","A company runs its application in a primary Region with a backup copy in a second Region. It wants Route 53 to send traffic to the backup ONLY when health checks show the primary is unhealthy. Which routing policy should it use?",["Failover routing","Latency routing","Weighted routing","Simple routing"],[0],"Failover routing uses a health check on the primary and switches to the secondary for disaster recovery (active-passive). Simple routing has no health checks."],
+["I","M","A payment system must process messages exactly in the order they were sent. Which option should it use?",["An Amazon SQS FIFO queue","An Amazon SQS Standard queue","An Amazon SNS topic","Amazon Kinesis Data Firehose"],[0],"FIFO (First In, First Out) queues keep message order. Standard queues give maximum throughput but messages may arrive out of order."],
+["W","H","A security engineer needs to find out WHICH user changed a security group rule and WHEN. Which service should they check?",["AWS CloudTrail","AWS Config","Amazon CloudWatch Metrics","AWS X-Ray"],[0],"CloudTrail records who made which API call and when. Config records how the resource's configuration changed and whether it's compliant. Re-test of CloudTrail vs Config (Q135)."],
+["V","H","Which TWO statements about Network ACLs are correct? (Select TWO)",["They are stateless, so return traffic must be allowed explicitly","They can contain both allow and deny rules","They are applied at the instance level","They can reference security groups in their rules","They contain allow rules only"],[0,1],"NACLs work at the subnet level, are stateless, support allow AND deny rules, use IP addresses only and are evaluated in number order. Security groups are instance-level, stateful and allow-only."],
+["A","M","A company wants to extract text, handwriting and table data from thousands of scanned invoices and ID documents. Which service should it use?",["Amazon Textract","Amazon Rekognition","Amazon Comprehend","Amazon Transcribe"],[0],"Textract extracts text, handwriting and data (forms, tables) from scanned documents: invoices, medical records, tax forms, passports."],
+["X","M","A company wants to coordinate several Lambda functions in a visual workflow with branching, retries, parallel steps and a human approval step. Which service should it use?",["AWS Step Functions","Amazon SQS","Amazon EventBridge","AWS Batch"],[0],"Step Functions builds serverless visual workflows that orchestrate Lambda (and more), with sequence, parallel, conditions, timeouts, error handling and human approval."],
+["O","H","Which TWO statements about AWS Lambda pricing are correct? (Select TWO)",["You pay for the number of requests (invocations)","You pay for compute duration, based on memory allocated and run time","You pay per hour that the function is deployed, even when idle","You pay according to the EC2 instance type you choose","You pay a flat monthly fee per function"],[0,1],"Lambda bills per request and per GB-second of compute time, in 1 ms increments, with a free tier of 1 million requests and 400,000 GB-seconds per month."],
+["P","M","Which service automates a release process from code to production by orchestrating source, build, test and deploy stages (CI/CD)?",["AWS CodePipeline","AWS CodeCommit","AWS CodeArtifact","Amazon CloudWatch"],[0],"CodePipeline orchestrates the steps: CodeCommit (store) > CodeBuild (build and test) > CodeDeploy (deploy), and integrates with Beanstalk, CloudFormation, GitHub and others."],
+["G","H","A multiplayer game uses UDP, needs two static anycast IP addresses, and wants traffic to enter AWS's private network at the nearest edge location. The content is not cacheable. Which service fits BEST?",["AWS Global Accelerator","Amazon CloudFront","S3 Transfer Acceleration","Amazon Route 53 latency routing"],[0],"Global Accelerator gives 2 anycast static IPs and routes TCP/UDP traffic over the AWS network, with no caching. CloudFront is a CDN for cacheable content."],
+["I","H","A company is migrating an on-premises application that uses the MQTT and AMQP messaging protocols with Apache ActiveMQ. It does NOT want to re-engineer the app for SQS or SNS. Which service should it use?",["Amazon MQ","Amazon SQS","Amazon SNS","Amazon Kinesis"],[0],"Amazon MQ is a managed broker for ActiveMQ and RabbitMQ that supports open protocols (MQTT, AMQP, STOMP, OpenWire, WSS). SQS and SNS use AWS-proprietary protocols."],
+["W","M","A company has microservices and wants a visual service map that traces requests across them to find performance bottlenecks and errors. Which service should it use?",["AWS X-Ray","AWS CloudTrail","Amazon CloudWatch Logs","AWS Config"],[0],"X-Ray traces requests through distributed applications: service map, bottlenecks, dependencies, errors and impacted users."],
+["V","M","VPC A is peered with VPC B, and VPC B is peered with VPC C. Can VPC A communicate with VPC C through VPC B?",["No, VPC peering is not transitive; A and C need their own peering connection","Yes, peering is transitive by default","Yes, as long as all three VPCs are in the same Region","Only if they share the same CIDR range"],[0],"VPC Peering is not transitive, and CIDR ranges must not overlap. For many VPCs, use Transit Gateway (hub-and-spoke, transitive)."],
+["A","H","Employees want to type natural-language questions such as \"Where is the IT support desk?\" and get answers pulled from company documents in SharePoint and S3. Which service should the company use?",["Amazon Kendra","Amazon Comprehend","Amazon Lex","Amazon Personalize"],[0],"Kendra is ML-powered document search: it extracts answers from text, PDF, HTML, Word and PowerPoint across sources like S3, SharePoint and Google Drive."],
+["X","H","A company needs its full production application running at full size in a second Region, so it can switch over with near-zero downtime. Cost is not a concern. Which disaster recovery strategy is this?",["Multi-Site (Hot-Site)","Warm Standby","Pilot Light","Backup and Restore"],[0],"Order from cheapest and slowest: Backup and Restore > Pilot Light > Warm Standby (full app at minimum size) > Multi-Site (full app at full size, near instant)."],
+["O","M","Which statement describes a limitation of Amazon Lightsail?",["It has no auto scaling and limited integration with other AWS services","It can't host WordPress websites","It has unpredictable, usage-based pricing","It requires deep cloud expertise to use"],[0],"Lightsail offers simple, low, predictable monthly pricing for beginners (WordPress, LAMP, dev/test), but has no auto scaling and limited AWS integrations."],
+["P","H","A company wants to store application configuration values and some secrets centrally, with version tracking and optional KMS encryption, at low cost. Automatic password rotation is NOT required. Which service fits BEST?",["AWS Systems Manager Parameter Store","AWS Secrets Manager","Amazon S3 with versioning","AWS CloudFormation"],[0],"Parameter Store is serverless secure storage for configuration and secrets, with IAM access, versioning and optional KMS. Secrets Manager adds automatic rotation (via Lambda) at a higher cost."],
+["G","H","Which TWO statements about AWS Outposts and AWS Wavelength are correct? (Select TWO)",["Outposts runs AWS services on racks in the customer's own data center","Wavelength places AWS compute inside telecom providers' 5G networks for ultra-low latency","The physical security of an Outposts rack is AWS's responsibility","Wavelength traffic must always go over the public internet","Outposts is only available as a fully managed SaaS product"],[0,1],"Outposts brings the same AWS services, APIs and tools on-premises (the customer secures the rack physically). Wavelength puts EC2, EBS and VPC at the edge of 5G networks; traffic stays in the carrier's network."],
+["I","H","Which TWO statements comparing Amazon SQS and Amazon SNS are correct? (Select TWO)",["SQS consumers poll (pull) messages from the queue","SNS pushes each message to every subscriber of the topic","SNS keeps messages for up to 14 days if delivery fails","In SQS, every consumer receives every message","SQS is a pub/sub service for sending emails and SMS"],[0,1],"SQS = queue, consumers pull and share the work, messages kept up to 14 days. SNS = pub/sub push, every subscriber gets every message, no retention."],
+["W","H","Which TWO statements about the AWS Health Dashboard are correct? (Select TWO)",["Service History shows the general status of all AWS services in all Regions","The 'Your Account' view shows AWS events that affect your own resources, with remediation guidance","It automatically fixes outages in your account","It is available only with Enterprise Support","It records every API call made in your account"],[0,1],"Service History = global status of all services. Your Account (formerly Personal Health Dashboard) = personalised alerts, remediation guidance and scheduled maintenance notices. API calls are CloudTrail."],
+["V","M","A company needs a dedicated, private network connection from its data center to AWS with consistent high bandwidth. It can wait a month or more for setup. Which statement about this connection is correct?",["AWS Direct Connect is not encrypted by default; add a VPN or MACsec if encryption is required","AWS Direct Connect is encrypted automatically and set up in minutes","A Site-to-Site VPN gives a dedicated physical line","AWS Client VPN connects whole data centers to AWS"],[0],"Direct Connect is a private physical link: fast and consistent, but at least a month to set up and NOT encrypted by default. Site-to-Site VPN is quick and encrypted, but runs over the internet."],
+["A","M","A retailer wants real-time product recommendations on its website, like those on Amazon.com, without building or training its own ML models. Which service should it use?",["Amazon Personalize","Amazon SageMaker AI","Amazon Kendra","Amazon Comprehend"],[0],"Personalize gives real-time personalised recommendations using the same technology as Amazon.com, implemented in days. SageMaker AI is for building your own models."],
+["X","M","Which TWO statements about AWS Backup are correct? (Select TWO)",["It centrally manages backups across services such as EC2, EBS, RDS, DynamoDB and EFS","It supports cross-Region and cross-account backups","It can only back up Amazon S3","It requires an AWS Snowball device","It removes the need for any retention policy"],[0,1],"AWS Backup is fully managed central backup with on-demand or scheduled backups, point-in-time recovery, retention and lifecycle policies, plus cross-Region and cross-account copies (with Organizations)."],
+["O","M","Thousands of batch jobs need different runtimes packaged as Docker images and may run for several hours each. Which service is designed for this?",["AWS Batch","AWS Lambda","Amazon Lightsail","Amazon API Gateway"],[0],"AWS Batch runs batch jobs at any scale with no time limit, any runtime as a Docker image, and dynamically launches EC2 or Spot capacity."],
+["P","H","An administrator tries to run commands on an EC2 instance through AWS Systems Manager, but the instance doesn't appear as a managed node. What is the MOST likely cause?",["The SSM agent isn't installed or running, or the instance lacks an IAM role for Systems Manager","Port 22 is closed in the security group","The instance is using an EBS gp3 volume","CloudTrail is disabled in the Region"],[0],"Systems Manager needs the SSM agent (pre-installed on Amazon Linux and some Ubuntu AMIs) and the right IAM role. If an instance can't be controlled, it's usually the agent. SSM doesn't need port 22."],
+["G","H","A company runs its application in several Regions and needs users worldwide to have low latency for BOTH reads and writes. Which architecture fits?",["Multi-Region active-active","Multi-Region active-passive","Single Region, multi-AZ","Single Region, single AZ"],[0],"Active-active serves reads and writes in every Region (hardest to build). Active-passive gives fast global reads but sends writes to one Region."],
+["W","H","A company wants to be alerted automatically when its account shows unusual API activity, such as a sudden spike in resource creation or error rates. Which feature should it enable?",["AWS CloudTrail Insights","Amazon CloudWatch Logs","AWS Config rules","AWS X-Ray"],[0],"CloudTrail Insights analyzes CloudTrail events to detect unusual API call volume or error rates. It's paid and must be enabled."],
+["V","M","A company needs to connect thousands of VPCs and its on-premises networks through one central hub, with transitive routing. Which service should it use?",["AWS Transit Gateway","VPC Peering","AWS PrivateLink","An Internet Gateway"],[0],"Transit Gateway is hub-and-spoke (star): thousands of VPCs and on-premises networks through one gateway, transitive, and works with Direct Connect and VPN."],
+["A","H","Which TWO services should a company combine to build a cloud call center where callers talk to a voice bot that understands their intent? (Select TWO)",["Amazon Connect","Amazon Lex","Amazon Rekognition","Amazon Textract","Amazon Kendra"],[0,1],"Amazon Connect is the cloud contact center (no upfront payments, about 80% cheaper than traditional). Lex adds the conversational bot (Alexa technology) that understands intent."],
+["X","H","A company rebuilds a monolithic on-premises application as microservices using serverless services, to gain agility and scalability. Which migration strategy is this?",["Refactor (re-architect)","Rehost","Replatform","Retain"],[0],"Refactor re-imagines the architecture with cloud-native features (monolith to microservices, serverless). Rehost = lift and shift; Replatform = lift and reshape; Retain = do nothing for now."],
+["G","M","A company in the USA uploads large files to an S3 bucket in Australia and wants faster uploads over that long distance. Which feature should it use?",["S3 Transfer Acceleration","S3 Cross-Region Replication","Amazon CloudFront caching","S3 Intelligent-Tiering"],[0],"Transfer Acceleration sends files to the nearest edge location over the internet, then over AWS's fast private network to the bucket's Region."],
+["X","H","A company wants to copy data from its on-premises NAS to Amazon S3 and Amazon EFS on a daily schedule, with only changed data copied after the first full load. Which service should it use?",["AWS DataSync","AWS Snowball Edge","AWS Storage Gateway Tape Gateway","AWS Application Migration Service"],[0],"DataSync uses an agent to move large amounts of data from on-premises to S3 (any class), EFS or FSx for Windows, on an hourly, daily or weekly schedule, incremental after the first load."],
+["P","M","Which service compiles source code, runs tests and produces packages ready to deploy, charging only for build time?",["AWS CodeBuild","AWS CodeDeploy","AWS CodeCommit","AWS CloudFormation"],[0],"CodeBuild is fully managed and serverless: build and test, pay for build time. CodeDeploy deploys; CodeCommit stores code."],
+["A","M","A data science team wants a fully managed service to build, train and deploy its OWN machine learning models. Which service should it use?",["Amazon SageMaker AI","Amazon Rekognition","Amazon Personalize","Amazon Polly"],[0],"SageMaker AI (renamed from SageMaker in December 2024) covers the full ML lifecycle for custom models. The others are ready-made AI services."],
+["O","M","Why might a company choose Amazon EKS over Amazon ECS for its containers?",["It already uses Kubernetes and wants a cloud-agnostic platform","EKS is the only AWS service that can run Docker containers","EKS doesn't need any compute capacity","EKS stores container images privately"],[0],"EKS is managed Kubernetes, the open-source system that also runs on other clouds, so it suits teams already using Kubernetes. ECS also runs Docker; ECR stores images."]
+];
+// shuffle each question's options with a fixed seed so letters are stable between visits
+{let s=20261126;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(const q of Q){const ord=q[3].map((o,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
+q[3]=ord.map(k=>q[3][k]);q[4]=q[4].map(c=>ord.indexOf(c)).sort()}}
+const N=Q.length,LIM=83*60*1000,KEY="d3bmock-v1";
+const L=i=>"ABCDE"[i];
+const $=id=>document.getElementById(id);
+let st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.phase)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+const fmt=ms=>{ms=Math.max(0,ms);const t=Math.round(ms/1000);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const right=i=>{const a=(st.ans[i]||[]).slice().sort(),c=Q[i][4];return a.length===c.length&&a.every((v,k)=>v===c[k])};
+const multi=i=>Q[i][4].length>1;
+
+function cover(){
+  const rows=Object.keys(SEC).map(k=>{const n=Q.filter(q=>q[0]===k).length;return `<div class="row"><span>${SEC[k]}</span><div class="tr"><span style="width:${n/N*100*2.6}%"></span></div><span class="v">${n} q</span></div>`});
+  $("coverRows").innerHTML=rows.join("");
+}
+function show(v){for(const x of ["vStart","vExam","vDone"])$(x).classList.toggle("hide",x!==v)}
+function renderQ(){
+  const i=st.cur,q=Q[i],m=multi(i),a=st.ans[i]||[];
+  $("qNum").textContent=`Question ${i+1} of ${N}`;
+  $("qType").innerHTML=m?'<span class="pick">Select TWO</span>':"Select ONE";
+  $("qText").textContent=q[2];
+  $("qOpts").innerHTML=q[3].map((o,k)=>`<li><label class="opt${a.includes(k)?" on":""}"><input type="${m?"checkbox":"radio"}" name="o" id="o${k}" value="${k}"${a.includes(k)?" checked":""}><b>${L(k)}.</b><span></span></label></li>`).join("");
+  [...$("qOpts").querySelectorAll("span")].forEach((s,k)=>s.textContent=q[3][k]);
+  $("flagBtn").setAttribute("aria-pressed",!!st.flag[i]);
+  $("flagBtn").textContent=st.flag[i]?"Flagged":"Flag for review";
+  $("prevBtn").disabled=i===0;
+  $("nextBtn").textContent=i===N-1?"Review and submit":"Next";
+  $("dlg").classList.add("hide");
+  renderNav();
+}
+function renderNav(){
+  $("nav").innerHTML=Q.map((q,i)=>`<button data-i="${i}" class="${(st.ans[i]||[]).length?"ans":""} ${st.flag[i]?"fl":""} ${i===st.cur?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  const n=Object.values(st.ans).filter(a=>a.length).length;
+  $("progBar").style.width=n/N*100+"%";
+  $("progTxt").textContent=`${n} of ${N} answered · ${Object.values(st.flag).filter(Boolean).length} flagged`;
+}
+function tick(){
+  if(st.phase==="exam"){
+    const left=st.end-Date.now();
+    $("clockLbl").textContent="Time left";
+    $("clockVal").textContent=fmt(left);
+    $("clock").classList.toggle("low",left<10*60*1000);$("qClock").textContent=fmt(left)+" left";$("qClock").style.color=left<10*60*1000?"var(--red)":"";
+    if(left<=0)finish();
+  }else if(st.phase==="done"){
+    $("clockLbl").textContent="Time used";$("clockVal").textContent=fmt(st.fin-st.start);$("clock").classList.remove("low");
+  }else{$("clockLbl").textContent="Time allowed";$("clockVal").textContent="83:00"}
+}
+function ask(){
+  const un=Q.map((q,i)=>i).filter(i=>!(st.ans[i]||[]).length),fl=Q.map((q,i)=>i).filter(i=>st.flag[i]);
+  $("dlgText").textContent=(un.length?`${un.length} unanswered (${un.slice(0,12).map(i=>i+1).join(", ")}${un.length>12?"…":""}). `:"Every question is answered. ")+(fl.length?`${fl.length} flagged (${fl.map(i=>i+1).join(", ")}).`:"Nothing flagged.")+" Blank answers count as wrong.";
+  $("dlg").classList.remove("hide");
+}
+function finish(){st.phase="done";st.fin=Math.min(Date.now(),st.end);save();results();tick()}
+function bar(label,c,t){const p=t?c/t*100:0;return `<div class="row"><span>${label}</span><div class="tr"><span class="${p<75?"w":""}" style="width:${p}%"></span><i class="mark" style="left:75%"></i></div><span class="v">${c}/${t}</span></div>`}
+function results(){
+  show("vDone");
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,p=Math.round(c/N*100);
+  $("rPct").textContent=p+"%";
+  $("rVerdict").innerHTML=p>=75?'<span class="pass">On track to pass</span>':'<span class="fail">Below the 75% target</span>';
+  $("rLine").textContent=`${c} of ${N} correct · time used ${fmt(st.fin-st.start)} of 83:00`;
+  $("byDiff").innerHTML=["E","M","H"].map(d=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===d);return bar(DIF[d],ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  $("bySec").innerHTML=Object.keys(SEC).map(s=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][0]===s);return bar(SEC[s].replace("Deploying & Managing","Deploying").replace("Global Infrastructure","Global infra").replace("Cloud Integration","Integration").replace("Cloud Monitoring","Monitoring").replace("Machine Learning","ML").replace("Other AWS Services","Other services"),ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  for(const b of $("filters").children)b.setAttribute("aria-pressed",b.dataset.f===st.filt);
+  const ix=Q.map((q,i)=>i).filter(i=>st.filt==="all"||(st.filt==="flag"?st.flag[i]:!ok[i]));
+  $("review").innerHTML=ix.length?ix.map(i=>{const q=Q[i],a=st.ans[i]||[];return `<article class="rv"><div><span class="tag ${ok[i]?"ok":"no"}">${ok[i]?"Correct":a.length?"Wrong":"Blank"}</span><span class="tag">Q${i+1}</span><span class="tag">${DIF[q[1]]}</span><span class="tag">${SEC[q[0]]}</span>${multi(i)?'<span class="tag">Select TWO</span>':""}${st.flag[i]?'<span class="tag no">Flagged</span>':""}</div><h3 data-t="${i}"></h3><ol>${q[3].map((o,k)=>`<li class="${q[4].includes(k)?"c":a.includes(k)?"x":""}" data-o="${i}-${k}"></li>`).join("")}</ol><p class="exp" data-e="${i}"></p></article>`}).join(""):'<p class="note">Nothing here.</p>';
+  for(const h of $("review").querySelectorAll("[data-t]"))h.textContent=Q[h.dataset.t][2];
+  for(const li of $("review").querySelectorAll("[data-o]")){const [i,k]=li.dataset.o.split("-").map(Number),a=st.ans[i]||[];li.textContent=`${L(k)}. ${Q[i][3][k]}${Q[i][4].includes(k)?"  (correct)":""}${a.includes(k)?"  (your pick)":""}`}
+  for(const e of $("review").querySelectorAll("[data-e]"))e.textContent=Q[e.dataset.e][5];
+}
+function summary(){
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,d=new Date(st.fin).toISOString().slice(0,10);
+  const by=k=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===k);return `${DIF[k]} ${ix.filter(i=>ok[i]).length}/${ix.length}`};
+  const wr=Q.map((q,i)=>i).filter(i=>!ok[i]).map(i=>`Q${i+1} [${DIF[Q[i][1]]}, ${SEC[Q[i][0]]}]: picked ${(st.ans[i]||[]).map(L).join(",")||"blank"}, answer ${Q[i][4].map(L).join(",")}`);
+  return `Domain 3 mock exam (Other Compute to Other AWS Services), ${d}\nScore ${c}/${N} (${Math.round(c/N*100)}%), time used ${fmt(st.fin-st.start)} of 83:00\n${by("E")} · ${by("M")} · ${by("H")}\nWrong or blank (${wr.length}):\n${wr.join("\n")}`;
+}
+function csv(){
+  const e=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const h="Q#,Section,Difficulty,Type,Question,A,B,C,D,E,Answer,My choice,Result,Explanation";
+  return h+"\n"+Q.map((q,i)=>[i+1,q[0]&&SEC[q[0]],DIF[q[1]],multi(i)?"Select TWO":"Single",q[2],...[0,1,2,3,4].map(k=>q[3][k]||""),q[4].map(L).join(","),(st.ans[i]||[]).map(L).join(","),right(i)?"Correct":"Wrong",q[5]].map(e).join(",")).join("\n");
+}
+async function copy(t,msg){
+  try{await navigator.clipboard.writeText(t);$("copyMsg").textContent=msg;$("copyBox").classList.add("hide")}
+  catch(err){$("copyBox").value=t;$("copyBox").classList.remove("hide");$("copyBox").select();$("copyMsg").textContent="Your browser blocked copying, so the text is in the box below: select it and copy."}
+}
+
+$("startBtn").onclick=()=>{st={phase:"exam",cur:0,ans:{},flag:{},start:Date.now(),end:Date.now()+LIM,fin:0,filt:"wrong"};save();show("vExam");renderQ();tick()};
+$("qOpts").onchange=e=>{const k=+e.target.value,i=st.cur;if(multi(i)){const a=new Set(st.ans[i]||[]);e.target.checked?a.add(k):a.delete(k);st.ans[i]=[...a].sort()}else st.ans[i]=[k];save();for(const l of $("qOpts").querySelectorAll(".opt"))l.classList.toggle("on",l.querySelector("input").checked);renderNav()};
+$("prevBtn").onclick=()=>{if(st.cur>0){st.cur--;save();renderQ()}};
+$("nextBtn").onclick=()=>{if(st.cur<N-1){st.cur++;save();renderQ()}else ask()};
+$("flagBtn").onclick=()=>{st.flag[st.cur]=!st.flag[st.cur];save();renderQ()};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){st.cur=+b.dataset.i;save();renderQ();if(innerWidth<900)$("qText").scrollIntoView({block:"center"})}};
+$("submitBtn").onclick=()=>{renderQ();ask();$("dlg").scrollIntoView({block:"nearest"})};
+$("dlgBack").onclick=()=>$("dlg").classList.add("hide");
+$("dlgGo").onclick=finish;
+$("filters").onclick=e=>{const b=e.target.closest("button");if(b){st.filt=b.dataset.f;save();results()}};
+$("copySum").onclick=()=>copy(summary(),"Summary copied. Paste it into the chat.");
+$("copyCsv").onclick=()=>copy(csv(),"CSV copied: all 60 questions with your choices.");
+$("retake").onclick=()=>{st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};save();show("vStart");tick()};
+
+cover();
+if(st.phase==="exam"){if(Date.now()>=st.end)finish();else{show("vExam");renderQ()}}
+else if(st.phase==="done")results();
+else show("vStart");
+tick();
+const timer=setInterval(tick,1000);
+}
+</script>
+</body>
+</html>

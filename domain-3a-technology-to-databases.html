@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3A Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact exam-room screen
+   IDEA a printed exam booklet paired with an invigilator's clock
+   PICTURE the live question sheet itself, with the clock and answer grid beside it
+   COLOUR white paper, ink #10131a, prussian #0b4f8a for actions, carmine #c1121f for flags and misses
+   TYPE Literata throughout, tabular figures for the clock
+   LAYOUT laptop: sheet left, clock + grid right; phone: clock bar, sheet, grid below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf2);--mute:light-dark(#5a6170,#9aa3b5);--rule:light-dark(#dfe2e8,#262c38);--panel:light-dark(#f6f7f9,#161b23);--blue:light-dark(#0b4f8a,#6aa8e6);--blueb:light-dark(#e6eef7,#14283d);--red:light-dark(#c1121f,#ff6b74);--redb:light-dark(#fbe9ea,#3a1519);--green:light-dark(#1d7a3e,#5fd08a);--greenb:light-dark(#e5f3ea,#14301f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1;white-space:nowrap}
+.clock small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-bottom:6px}
+.clock.low{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.sheet{border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.qtext{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 18px;font-weight:500}
+.pick{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--blue)}
+.opt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--blue)}
+.opt b{flex:none;width:1.4em}
+.opt.on{border-color:var(--blue);background:var(--blueb)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:space-between}
+.btn{min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--rule);background:var(--panel)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:root[data-theme=dark] .btn.main{color:#0f1217}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{color:#0f1217}}
+.btn.flag[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--redb)}
+.side{display:grid;gap:18px;position:sticky;top:16px}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:16px;background:var(--panel)}
+.panel h2{font-size:17px;margin:0 0 10px}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nav button{min-height:36px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+.nav button.ans{background:var(--blueb);border-color:var(--blue)}
+.nav button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nav button.fl::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--rule)}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.fact{border-top:2px solid var(--ink);padding-top:8px}
+.fact strong{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{color:var(--mute);font-size:14px}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin:4px 0}
+.dlg{border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:18px;background:var(--panel)}
+.big{font-size:clamp(56px,9vw,88px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600}
+.pass{color:var(--green)}.fail{color:var(--red)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:14px;background:var(--rule);border-radius:2px;overflow:hidden;position:relative}
+.row .tr span{display:block;height:100%;background:var(--blue)}
+.row .tr span.w{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{border-top:1px solid var(--rule);padding:16px 0}
+.rv h3{font-size:17px;font-weight:500;margin:4px 0 10px;line-height:1.45}
+.rv ol{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:4px}
+.rv li{padding:6px 10px;border-radius:4px;font-size:15px}
+.rv li.c{background:var(--greenb)}
+.rv li.x{background:var(--redb)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);margin-right:6px;white-space:nowrap}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.tag.no{border-color:var(--red);color:var(--red)}
+.exp{color:var(--mute);margin:0;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.hide{display:none!important}
+@media(max-width:900px){.grid,.res{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.nav{grid-template-columns:repeat(8,minmax(0,1fr))}.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:14px}.bar .btn{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.prog span{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Domain 3 mock exam: compute, storage and databases</h1>
+      <p class="sub">60 questions · 83 minutes · single answer and multiple response · CLF-C02 style</p>
+    </div>
+    <div class="clock" id="clock"><small id="clockLbl">Time allowed</small><span id="clockVal">83:00</span></div>
+  </header>
+
+  <!-- START -->
+  <section id="vStart">
+    <div class="grid">
+      <div class="sheet">
+        <p class="qtext">This mock covers the first six sections of Domain 3 in your notes: Global vs Regional services, EC2 (instance types, security groups, ports, connecting, purchasing options), EC2 Instance Storage (EBS, snapshots, AMI, Instance Store, EFS, FSx), ELB and Auto Scaling, S3 (storage classes, security, replication, encryption, Storage Gateway) and Databases & Analytics (RDS, Aurora, ElastiCache, DynamoDB, Redshift and more). Several questions re-test mistakes from your Error Log.</p>
+        <div class="facts">
+          <div class="fact"><strong>60</strong><span>questions</span></div>
+          <div class="fact"><strong>83 min</strong><span>same pace as the real exam</span></div>
+          <div class="fact"><strong>10</strong><span>select-two questions</span></div>
+          <div class="fact"><strong>75%</strong><span>target to pass (45 of 60)</span></div>
+        </div>
+        <ul class="rules">
+          <li>Questions come in mixed order. Difficulty (easy, medium, hard) is shown only on the results page.</li>
+          <li>"Select TWO" questions use checkboxes. As on the real exam, the page won't stop you picking the wrong number, and you only get the mark if both picks are right.</li>
+          <li>No penalty for wrong answers, so answer everything. Flag questions to come back to.</li>
+          <li>When time runs out, the exam submits itself. Your progress is kept if you close the page on this device.</li>
+        </ul>
+        <div class="bar"><span></span><button class="btn main" id="startBtn">Start the exam</button></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>What's covered</h2>
+          <div class="rows" id="coverRows"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="vExam" class="hide">
+    <div class="grid">
+      <div class="sheet">
+        <div class="meta"><span id="qNum"></span><span id="qType"></span><span id="qClock" style="margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap"></span></div>
+        <p class="qtext" id="qText"></p>
+        <ul class="opts" id="qOpts"></ul>
+        <div class="bar">
+          <button class="btn" id="prevBtn">Previous</button>
+          <button class="btn flag" id="flagBtn" aria-pressed="false">Flag for review</button>
+          <button class="btn main" id="nextBtn">Next</button>
+        </div>
+        <div class="dlg hide" id="dlg">
+          <p class="verdict" style="margin:0 0 6px">Submit the exam?</p>
+          <p id="dlgText" style="margin:0 0 12px"></p>
+          <div class="bar" style="margin-top:0"><button class="btn" id="dlgBack">Keep working</button><button class="btn main" id="dlgGo">Submit now</button></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>Answer sheet</h2>
+          <div class="nav" id="nav"></div>
+          <div class="key"><span><i style="background:var(--blueb);border-color:var(--blue)"></i>Answered</span><span><i style="background:var(--red);border-color:var(--red);border-radius:50%"></i>Flagged</span></div>
+          <div class="prog"><span id="progBar" style="width:0"></span></div>
+          <p class="note" id="progTxt" style="margin:8px 0 0"></p>
+        </div>
+        <button class="btn main" id="submitBtn">Review and submit</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="vDone" class="hide">
+    <div class="res">
+      <div>
+        <div class="big" id="rPct"></div>
+        <p class="verdict" id="rVerdict"></p>
+        <p id="rLine" style="margin:4px 0 18px"></p>
+        <div class="panel">
+          <h2>Save your results</h2>
+          <p class="note" style="margin:0 0 10px">Copy a summary of your score and wrong answers (with your picks) to keep in your own error log.</p>
+          <div class="bar" style="margin-top:0;justify-content:flex-start">
+            <button class="btn main" id="copySum">Copy results summary</button>
+            <button class="btn" id="copyCsv">Copy all 60 as CSV</button>
+            <button class="btn" id="retake">Retake</button>
+          </div>
+          <p class="note" id="copyMsg" style="margin:8px 0 0" aria-live="polite"></p>
+          <textarea id="copyBox" class="hide" rows="6" style="width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace" readonly></textarea>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>By difficulty</h2>
+        <div class="rows" id="byDiff"></div>
+        <h2 style="margin-top:20px">By section</h2>
+        <div class="rows" id="bySec"></div>
+        <p class="note" style="margin:12px 0 0">The black tick on each bar marks 75%.</p>
+      </div>
+    </div>
+    <h2 style="font-size:26px;margin:32px 0 0">Review every question</h2>
+    <div class="filters" id="filters">
+      <button class="btn" data-f="wrong" aria-pressed="true">Wrong or blank</button>
+      <button class="btn" data-f="flag" aria-pressed="false">Flagged</button>
+      <button class="btn" data-f="all" aria-pressed="false">All 60</button>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+{
+const SEC={R:"Global vs Regional services",C:"EC2",T:"EC2 Instance Storage",L:"ELB & ASG",S:"S3",B:"Databases & Analytics"};
+const DIF={E:"Easy",M:"Medium",H:"Hard"};
+// [section, difficulty, question, options, correct indexes, explanation]
+const Q=[
+["R","E","Which of the following AWS services is GLOBAL rather than Regional?",["Amazon Route 53","Amazon EC2","Amazon RDS","Amazon EBS"],[0],"Route 53 (DNS) is global, like IAM, CloudFront and AWS Organizations. EC2, RDS and EBS are Regional (EBS is even tied to one AZ)."],
+["C","E","Amazon EC2 is an example of which cloud computing model?",["Infrastructure as a Service (IaaS)","Platform as a Service (PaaS)","Software as a Service (SaaS)","Function as a Service (FaaS)"],[0],"EC2 rents virtual servers, so you manage the OS and above: IaaS. Elastic Beanstalk is PaaS and Lambda is FaaS."],
+["T","E","Which service provides persistent block storage volumes that attach to Amazon EC2 instances over the network?",["Amazon EBS","Amazon S3","Amazon EFS","EC2 Instance Store"],[0],"EBS is a network drive (\"network USB stick\") that keeps its data after the instance stops. S3 is object storage, EFS is a shared file system, and Instance Store is a physical disk that loses its data."],
+["L","M","Which TWO are functions of Elastic Load Balancing? (Select TWO)",["Exposing a single DNS endpoint for the application","Running health checks and stopping traffic to unhealthy instances","Launching new instances when CPU usage is high","Caching images at edge locations","Patching the instances' operating systems"],[0,1],"ELB spreads traffic, exposes one DNS name, runs health checks, does SSL/TLS termination and works across AZs. Launching instances is the ASG, edge caching is CloudFront, patching is Systems Manager. Re-test from your error log (Q018)."],
+["S","M","Which TWO statements about Amazon S3 objects are correct? (Select TWO)",["The maximum size of a single object is 5 TB","Uploads larger than 5 GB must use multi-part upload","S3 stores objects in real directories, like a file system","The maximum size of a single object is 5 GB","An object's key is only its file name, not its path"],[0,1],"Max object size is 5 TB, and anything over 5 GB must use multi-part upload. There are no real directories: the key is the full path (prefix + object name)."],
+["B","M","Which statement about Amazon RDS is correct?",["You can't SSH into the instance that runs the database, because AWS manages it","You must patch the database's underlying operating system yourself","RDS supports only MySQL","RDS is a NoSQL key-value database"],[0],"RDS is managed: AWS handles provisioning, OS patching, backups and monitoring, and you can't SSH in. It supports PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2 and Aurora. Re-test from your error log (Q028)."],
+["C","M","Which statement about EC2 User Data is correct?",["It runs only when the instance first launches, as the root user","It runs every time the instance reboots","It runs as a standard, non-root user","It can only be used to install Windows updates"],[0],"User Data is a bootstrap script that runs once, at the first start, with root privileges. It's used to install updates, software and files."],
+["R","M","Which of the following AWS services is REGIONAL?",["AWS Lambda","AWS IAM","Amazon CloudFront","Amazon Route 53"],[0],"Lambda functions are created in a Region. IAM, CloudFront and Route 53 are global services."],
+["C","H","In the EC2 instance type c6g.2xlarge, what does the letter \"c\" indicate?",["The instance family: compute optimized","The generation of the hardware","The instance size","That it runs on Graviton (ARM) processors"],[0],"Naming: c = family (compute optimized), 6 = generation, g = Graviton processor, 2xlarge = size."],
+["T","M","Which EC2 storage option is a physical disk attached to the host server, giving very high I/O, but loses its data when the instance is stopped or terminated?",["EC2 Instance Store","Amazon EBS gp3","Amazon EFS","Amazon S3 Standard"],[0],"Instance Store is a physical disk on the host: very high IOPS, but ephemeral. Use it for buffers, caches and scratch data, and back up anything important yourself. Re-test from your error log (Q012)."],
+["L","E","At which OSI layer does an Application Load Balancer operate?",["Layer 7 (HTTP/HTTPS)","Layer 4 (TCP/UDP)","Layer 3 (IP packets)","Layer 2 (data link)"],[0],"ALB = Layer 7 (HTTP, HTTPS, gRPC). NLB = Layer 4 (TCP, UDP, TLS). GWLB = Layer 3."],
+["S","M","A company is building a new data lake. It can't predict how often objects will be read, and it wants storage costs to drop automatically without paying retrieval fees. Which storage class should it choose?",["S3 Intelligent-Tiering","S3 Standard-IA","S3 Glacier Instant Retrieval","S3 One Zone-IA"],[0],"Intelligent-Tiering moves objects between access tiers automatically based on usage, with only a small monitoring fee and no retrieval fees. Re-test from your error log (Q022)."],
+["B","H","Which TWO statements about Amazon RDS Read Replicas are correct? (Select TWO)",["You can create up to 15 Read Replicas","They are used to scale read traffic","Their main purpose is automatic failover, and they never serve reads","Applications can write data directly to a Read Replica","They must be in the same AZ as the main database"],[0,1],"Read Replicas (up to 15) scale reads; writes still go only to the main DB. Automatic failover to a passive standby is Multi-AZ. Replicas can be in other AZs or Regions. Re-test from your error log (Q030)."],
+["C","E","Which instance family is the BEST fit for media transcoding, batch processing and high-performance computing?",["Compute optimized (C)","Memory optimized (R)","Storage optimized (I)","General purpose (T)"],[0],"Compute optimized (C) instances have high-performance processors, used for batch processing, media transcoding, HPC, ML and gaming servers."],
+["R","H","Which TWO of the following resources are tied to a SINGLE Availability Zone? (Select TWO)",["An EC2 instance","An EBS volume","An S3 bucket","An EFS file system","An IAM role"],[0,1],"EC2 instances and EBS volumes live in one AZ (subnets too). S3 buckets and EFS span multiple AZs in a Region, and IAM is global."],
+["C","H","Which TWO statements about security groups are correct? (Select TWO)",["They are stateful, so return traffic is allowed automatically","Rules can reference other security groups as the source","They support explicit deny rules","They are applied at the subnet level","By default they allow all inbound traffic"],[0,1],"Security groups are stateful, contain allow rules only, can reference IPs or other security groups, and work at the instance level. Default: inbound blocked, outbound allowed. Deny rules and subnets are Network ACLs."],
+["T","H","Which TWO statements about Amazon EBS volumes are correct? (Select TWO)",["A volume is locked to one Availability Zone","Data persists after the instance is stopped","A volume can be mounted by hundreds of instances across AZs","You are billed only for the GB you actually use","The volume is physically attached to the host server"],[0,1],"EBS: network drive, one AZ, persists data, billed for provisioned size (not usage). Hundreds of instances across AZs is EFS; physically attached is Instance Store."],
+["L","E","Which service automatically replaces unhealthy EC2 instances and adjusts the number of instances to match demand?",["EC2 Auto Scaling group","Elastic Load Balancing","Amazon CloudFront","AWS Systems Manager"],[0],"The ASG scales out and in between a minimum and maximum, replaces unhealthy instances and registers new instances with the load balancer. ELB only routes traffic."],
+["S","H","A company keeps a SECONDARY backup copy of on-premises data in S3. The data can be recreated if lost, is rarely accessed but must be readable in milliseconds, and the company wants the lowest cost for this. Which storage class fits BEST?",["S3 One Zone-IA","S3 Standard-IA","S3 Glacier Deep Archive","S3 Standard"],[0],"One Zone-IA is cheaper than Standard-IA because data is in one AZ (lost if that AZ is destroyed), which is acceptable for re-creatable secondary copies. Deep Archive takes 12–48 hours."],
+["C","E","An administrator must connect to a Windows EC2 instance with Remote Desktop. Which port must the security group allow?",["3389","22","443","21"],[0],"RDP = 3389. SSH and SFTP = 22, HTTPS = 443, FTP = 21, HTTP = 80."],
+["T","M","Where can a company buy a pre-configured AMI with third-party software already installed?",["AWS Marketplace","EC2 Image Builder","AWS Artifact","AWS Config"],[0],"AMIs come from AWS (public), from you (your own), or from AWS Marketplace (third parties, possibly paid). Image Builder automates building your own AMIs."],
+["B","E","Which service is a petabyte-scale data warehouse for OLAP analytics with columnar storage?",["Amazon Redshift","Amazon DynamoDB","Amazon ElastiCache","Amazon RDS"],[0],"Redshift = data warehouse, OLAP, columnar storage, massively parallel queries, SQL interface."],
+["L","H","A company needs to route all incoming traffic through a fleet of third-party firewall and intrusion-detection appliances running on EC2. Which load balancer should it use?",["Gateway Load Balancer","Application Load Balancer","Network Load Balancer","Classic Load Balancer"],[0],"The Gateway Load Balancer works at Layer 3 (GENEVE protocol) and routes traffic through third-party security virtual appliances."],
+["C","M","A company wants a secure shell into its EC2 instances without opening port 22, without bastion hosts and without managing SSH keys. What should it use?",["AWS Systems Manager Session Manager","EC2 Instance Connect","PuTTY with a .ppk key","An Elastic IP address"],[0],"Session Manager needs only the SSM agent and an IAM role: no port 22, no keys, and sessions can be logged. EC2 Instance Connect still needs port 22 open."],
+["S","M","A company needs to let users in a partner's AWS account read objects in one of its S3 buckets. What should it use?",["An S3 bucket policy that allows cross-account access","An IAM user in its own account whose password is shared","S3 Transfer Acceleration","S3 Block Public Access"],[0],"Bucket policies (resource-based) grant cross-account access, public access, or force encryption. Never share credentials."],
+["B","E","Which relational database is AWS proprietary, compatible with MySQL and PostgreSQL, about 5x faster than MySQL on RDS, and grows storage automatically up to 256 TB?",["Amazon Aurora","Amazon RDS for MariaDB","Amazon DynamoDB","Amazon DocumentDB"],[0],"Aurora is cloud-optimized: 5x MySQL and 3x PostgreSQL performance on RDS, storage growing in 10 GB increments up to 256 TB, at about 20% more cost than RDS."],
+["T","M","A company wants to cut the cost of EBS snapshots it must keep for years but almost never restores. It can wait 1–3 days for a restore. What should it use?",["EBS Snapshot Archive","EBS Recycle Bin","S3 Transfer Acceleration","EC2 Instance Store"],[0],"Snapshot Archive is up to 75% cheaper, with restores taking 24–72 hours. The Recycle Bin protects against accidental deletion; it doesn't lower cost."],
+["L","M","A database server is upgraded from an m5.large to an m5.4xlarge instance to handle more load. What type of scaling is this?",["Vertical scaling (scale up)","Horizontal scaling (scale out)","Elasticity","High availability"],[0],"Making one instance bigger = vertical scaling, common for databases. Adding more instances = horizontal scaling."],
+["C","M","A company has a steady database workload that will run on one specific instance type for the next 3 years. Which option gives a large discount for this?",["Standard Reserved Instances","Spot Instances","On-Demand Instances","On-Demand Capacity Reservations"],[0],"Standard RIs (up to 72% off, 1 or 3 years, fixed type, Region, OS and tenancy) suit steady-state apps like databases. Spot can be interrupted; Capacity Reservations give no discount."],
+["S","M","A company's on-premises applications must keep using a local file share, while the data is stored durably in Amazon S3 in the background. Which service should it use?",["AWS Storage Gateway (File Gateway)","AWS Snowball Edge","Amazon EFS","S3 Transfer Acceleration"],[0],"Storage Gateway is the hybrid bridge from on-premises storage to S3, EBS and Glacier (File, Volume and Tape Gateways). Snowball is a one-off physical move. Re-test from your error log (Q027)."],
+["B","M","Which TWO statements about Amazon ElastiCache are correct? (Select TWO)",["It is a managed in-memory cache (Redis or Memcached) with very low latency","It reduces load on databases for read-heavy workloads","It is a cache that works only with DynamoDB","It runs serverless SQL queries on S3","It is a petabyte-scale data warehouse"],[0,1],"ElastiCache = managed Redis or Memcached, in-memory, high performance, low latency; it takes read load off databases. The DynamoDB-only cache is DAX; SQL on S3 is Athena; the warehouse is Redshift."],
+["L","H","A company wants its Auto Scaling group to keep average CPU utilization at about 50% by adding and removing instances automatically. Which scaling policy is the SIMPLEST way to do this?",["Target tracking scaling","Scheduled scaling","Manual scaling","Predictive scaling"],[0],"Target tracking keeps a metric at a target value (e.g. average CPU 50%), the easiest dynamic policy. Scheduled is for known times; predictive uses ML forecasts."],
+["C","H","A company needs EC2 instances on hardware that is NOT shared with other AWS customers. It has no server-bound software licenses and doesn't need visibility of sockets or cores. Which option meets the requirement at the LOWEST cost?",["Dedicated Instances","Dedicated Hosts","Spot Instances","Standard Reserved Instances on shared hardware"],[0],"Dedicated Instances run on hardware dedicated to your account without host-level control. Dedicated Hosts (a whole physical server, socket and core visibility for BYOL) cost more. Re-test of the Dedicated Host idea (Q009)."],
+["T","H","Which TWO statements about Amazon Machine Images (AMIs) are correct? (Select TWO)",["An AMI is built for a specific Region but can be copied to other Regions","AMIs can be public (from AWS), your own, or from AWS Marketplace","An AMI is automatically available in every Region","An AMI can't include pre-installed software","Only AWS can create AMIs"],[0,1],"AMIs are Region-specific but can be copied across Regions. Sources: public AWS AMIs, your own, or AWS Marketplace. They're customized templates with OS, software and config for faster boot."],
+["S","H","Which TWO statements about Amazon S3 are correct? (Select TWO)",["All S3 storage classes have 99.999999999% (11 nines) durability","S3 Standard is designed for 99.99% availability","S3 One Zone-IA stores data across at least three Availability Zones","S3 Glacier Deep Archive returns data in milliseconds","An S3 bucket is a global resource that isn't in any Region"],[0,1],"Durability is 11 nines for every class; availability varies (Standard 99.99%, One Zone-IA 99.5%). One Zone-IA uses ONE AZ, Deep Archive takes 12–48 hours, and buckets live in one Region."],
+["L","E","A retailer knows its traffic jumps every Monday at 8 am. Which Auto Scaling policy should it use to add capacity just before then?",["Scheduled scaling","Target tracking scaling","Simple scaling","Manual scaling"],[0],"Scheduled scaling anticipates known patterns, e.g. raising minimum capacity at a set time each week."],
+["T","H","An HPC and machine learning team needs a file system with hundreds of GB/s of throughput and millions of IOPS that can link directly to data in Amazon S3. Which service should it use?",["Amazon FSx for Lustre","Amazon FSx for Windows File Server","Amazon EFS Infrequent Access","Amazon EBS gp3"],[0],"FSx for Lustre (\"Linux\" + \"cluster\") is a high-performance file system for HPC, ML, analytics and video processing, with S3 integration."],
+["B","M","A company needs its DynamoDB table to be read and written with low latency in several Regions at the same time, with two-way (active-active) replication. Which feature should it use?",["DynamoDB Global Tables","DynamoDB Accelerator (DAX)","RDS Read Replicas","Amazon ElastiCache"],[0],"Global Tables give low latency in multiple Regions with active-active replication: read and write in any Region. DAX is an in-Region cache."],
+["C","M","How much warning does AWS give before reclaiming a Spot Instance?",["2 minutes","15 minutes","1 hour","No warning at all"],[0],"AWS can reclaim Spot capacity with a 2-minute warning, so Spot suits fault-tolerant, restartable work (up to 90% off), not critical jobs or databases."],
+["S","E","Which S3 feature helps prevent company data leaks by stopping buckets and objects from being made public, and can be set at the account level?",["S3 Block Public Access","S3 Versioning","S3 Transfer Acceleration","S3 Intelligent-Tiering"],[0],"Block Public Access settings prevent public exposure; leave them on if a bucket should never be public. They're on by default for new buckets."],
+["L","H","A company wants its Auto Scaling group to launch instances in ADVANCE of daily and weekly traffic patterns, using machine learning forecasts. Which scaling option should it use?",["Predictive scaling","Scheduled scaling","Target tracking scaling","Simple scaling"],[0],"Predictive scaling uses ML to forecast load and scale ahead of time, ideal for recurring patterns."],
+["T","M","A company runs Windows EC2 instances that need a shared file system. Why is Amazon EFS NOT a suitable choice?",["EFS supports Linux instances only (NFS)","EFS can only be attached to one instance at a time","EFS is limited to a single Availability Zone","EFS can't store more than 5 TB"],[0],"EFS is a managed NFS file system for Linux, across multiple AZs and hundreds of instances. Windows needs FSx for Windows File Server (SMB, Active Directory)."],
+["B","H","A company runs an internal reporting app whose database is used only a few times a week at unpredictable times. It wants a relational database with the least management that scales automatically and bills only for actual use. Which option fits BEST?",["Amazon Aurora Serverless","Amazon RDS Multi-AZ on a large instance","Amazon Redshift","A MySQL database on an EC2 Reserved Instance"],[0],"Aurora Serverless starts, scales with actual usage and bills per second, with no capacity planning: ideal for infrequent, intermittent or unpredictable workloads."],
+["C","H","Which TWO are the customer's responsibility for Amazon EC2 under the shared responsibility model? (Select TWO)",["Installing guest operating system patches","Configuring security group rules","Isolating instances on the physical host","Replacing faulty hardware","Physical security of the data center"],[0,1],"For EC2 the customer handles security groups, OS patches, installed software, IAM roles and data. AWS handles infrastructure, host isolation, hardware replacement and compliance validation."],
+["S","M","Since January 2023, how are new objects uploaded to Amazon S3 encrypted by default?",["With server-side encryption using S3-managed keys (SSE-S3)","With client-side encryption","With customer-provided keys (SSE-C)","They are not encrypted unless a bucket policy forces it"],[0],"All new S3 objects are automatically encrypted with SSE-S3 (AES-256) at no cost. SSE-KMS and SSE-C are optional alternatives."],
+["T","E","What is an Amazon Machine Image (AMI)?",["A template containing the OS, software and configuration used to launch EC2 instances","A backup of a single S3 object","A load balancer setting","A type of EBS volume"],[0],"An AMI is a customized template of an EC2 instance for faster boot and setup, with everything pre-packaged."],
+["L","M","A company wants its application to keep running if an entire Availability Zone fails. What should it do?",["Run instances in at least two Availability Zones behind a load balancer","Move to a larger instance in one Availability Zone","Attach an Elastic IP address to the instance","Use Spot Instances in a single Availability Zone"],[0],"High availability means running across at least 2 AZs (ASG and ELB in multi-AZ mode) to survive a data center loss."],
+["B","M","Which service runs managed Hadoop and Spark clusters for big data processing on hundreds of EC2 instances?",["Amazon EMR","Amazon Athena","Amazon QuickSight","AWS Glue"],[0],"EMR (Elastic MapReduce) = managed Hadoop clusters, also Spark, HBase, Presto and Flink, with auto scaling and Spot support."],
+["S","H","A company must keep financial records so that NOBODY, including administrators, can delete or overwrite them for 7 years. Which S3 feature meets this requirement?",["S3 Object Lock (WORM)","S3 Versioning","S3 Lifecycle rules","S3 Cross-Region Replication"],[0],"Object Lock (and Glacier Vault Lock) enforces WORM (write once, read many) for a set period, for compliance. Versioning alone still lets authorized users delete versions."],
+["T","M","A company deleted an important EBS snapshot by accident yesterday. Which feature, if configured beforehand, would let it recover the snapshot?",["The Recycle Bin for EBS snapshots","EBS Snapshot Archive","Amazon Data Lifecycle Manager","EC2 Image Builder"],[0],"Recycle Bin rules keep deleted snapshots for a retention period (1 day to 1 year) so they can be recovered."],
+["C","M","A company has a 3-year workload but expects to change instance family and operating system during that time. It wants a Reserved Instance discount. Which option should it choose?",["Convertible Reserved Instances","Standard Reserved Instances","Spot Instances","On-Demand Capacity Reservations"],[0],"Convertible RIs (up to 66% off) let you change instance type, family, OS, scope and tenancy. Standard RIs (up to 72%) are fixed."],
+["B","H","A company wants to migrate its on-premises SQL Server database to Amazon Aurora, keeping the source database available during the migration. Which service should it use?",["AWS Database Migration Service (DMS)","AWS DataSync","AWS Snowball Edge","AWS Glue"],[0],"DMS migrates databases to AWS with the source still running: homogeneous (Oracle to Oracle) or heterogeneous (SQL Server to Aurora). DataSync moves files, not live databases."],
+["S","H","A company keeps archives that are rarely accessed, but a few times a year it needs some data back within a few minutes. It wants low storage cost. Which storage class and retrieval option fit BEST?",["S3 Glacier Flexible Retrieval with Expedited retrieval","S3 Glacier Deep Archive with Standard retrieval","S3 Standard","S3 Intelligent-Tiering Frequent Access tier"],[0],"Glacier Flexible Retrieval: Expedited 1–5 minutes, Standard 3–5 hours, Bulk 5–12 hours. Deep Archive is 12–48 hours."],
+["R","H","When AWS WAF is attached to which resource is it considered a GLOBAL service rather than a Regional one?",["Amazon CloudFront","An Application Load Balancer","Amazon API Gateway","An EC2 instance"],[0],"WAF with CloudFront is global (edge network); with an ALB or API Gateway it is Regional. WAF can't attach to an EC2 instance directly."],
+["L","M","Which statement about EC2 Auto Scaling groups is correct?",["The Auto Scaling group itself is free; you pay for the EC2 instances it launches","Auto Scaling groups can only run in a single Availability Zone","An ASG can't register instances with a load balancer","You pay a monthly fee for each Auto Scaling group"],[0],"ASGs are free, can span multiple AZs, and automatically register new instances with the load balancer. They use a launch template for what to launch."],
+["B","M","A company stores JSON documents and its developers already use MongoDB. It wants a fully managed, MongoDB-compatible database on AWS. Which service should it use?",["Amazon DocumentDB","Amazon Neptune","Amazon Redshift","Amazon Aurora"],[0],"DocumentDB is \"Aurora for MongoDB\": a managed NoSQL JSON document database, replicated across 3 AZs."],
+["T","M","Which feature moves Amazon EFS files that haven't been accessed for a set period, such as 60 days, to a cheaper storage class automatically?",["An EFS lifecycle policy to EFS Infrequent Access","S3 Lifecycle rules","EBS Snapshot Archive","Amazon Data Lifecycle Manager"],[0],"An EFS lifecycle policy moves files to EFS-IA (much cheaper per GB, with a small access fee), transparently to applications."],
+["B","M","A company needs a serverless service to extract, transform and load (ETL) data from S3 and RDS into Redshift, with a data catalog that Athena can query. Which service fits?",["AWS Glue","Amazon EMR","AWS DMS","Amazon QuickSight"],[0],"Glue = serverless ETL plus the Glue Data Catalog used by Athena, Redshift and EMR."],
+["C","E","An application on EC2 times out when users try to reach it on port 443, but the application is running. What should the administrator check FIRST?",["The security group's inbound rule for port 443","The EBS volume type","The AMI's operating system version","The instance's Reserved Instance status"],[0],"A timeout means a security group (firewall) problem: the traffic never reaches the instance. A running app with a missing rule times out; a crashed app gives 'connection refused'."],
+["B","M","A social network wants to find connections between users, such as friends of friends, and detect fraud rings across highly connected data. Which database should it use?",["Amazon Neptune","Amazon DynamoDB","Amazon RDS for MySQL","Amazon Timestream"],[0],"Neptune is a managed graph database for highly connected data: social networks, knowledge graphs, fraud detection and recommendation engines."]
+];
+// shuffle each question's options with a fixed seed so letters are stable between visits
+{let s=20261124;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(const q of Q){const ord=q[3].map((o,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
+q[3]=ord.map(k=>q[3][k]);q[4]=q[4].map(c=>ord.indexOf(c)).sort()}}
+const N=Q.length,LIM=83*60*1000,KEY="d3amock-v1";
+const L=i=>"ABCDE"[i];
+const $=id=>document.getElementById(id);
+let st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.phase)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+const fmt=ms=>{ms=Math.max(0,ms);const t=Math.round(ms/1000);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const right=i=>{const a=(st.ans[i]||[]).slice().sort(),c=Q[i][4];return a.length===c.length&&a.every((v,k)=>v===c[k])};
+const multi=i=>Q[i][4].length>1;
+
+function cover(){
+  const rows=Object.keys(SEC).map(k=>{const n=Q.filter(q=>q[0]===k).length;return `<div class="row"><span>${SEC[k]}</span><div class="tr"><span style="width:${n/N*100*2.6}%"></span></div><span class="v">${n} q</span></div>`});
+  $("coverRows").innerHTML=rows.join("");
+}
+function show(v){for(const x of ["vStart","vExam","vDone"])$(x).classList.toggle("hide",x!==v)}
+function renderQ(){
+  const i=st.cur,q=Q[i],m=multi(i),a=st.ans[i]||[];
+  $("qNum").textContent=`Question ${i+1} of ${N}`;
+  $("qType").innerHTML=m?'<span class="pick">Select TWO</span>':"Select ONE";
+  $("qText").textContent=q[2];
+  $("qOpts").innerHTML=q[3].map((o,k)=>`<li><label class="opt${a.includes(k)?" on":""}"><input type="${m?"checkbox":"radio"}" name="o" id="o${k}" value="${k}"${a.includes(k)?" checked":""}><b>${L(k)}.</b><span></span></label></li>`).join("");
+  [...$("qOpts").querySelectorAll("span")].forEach((s,k)=>s.textContent=q[3][k]);
+  $("flagBtn").setAttribute("aria-pressed",!!st.flag[i]);
+  $("flagBtn").textContent=st.flag[i]?"Flagged":"Flag for review";
+  $("prevBtn").disabled=i===0;
+  $("nextBtn").textContent=i===N-1?"Review and submit":"Next";
+  $("dlg").classList.add("hide");
+  renderNav();
+}
+function renderNav(){
+  $("nav").innerHTML=Q.map((q,i)=>`<button data-i="${i}" class="${(st.ans[i]||[]).length?"ans":""} ${st.flag[i]?"fl":""} ${i===st.cur?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  const n=Object.values(st.ans).filter(a=>a.length).length;
+  $("progBar").style.width=n/N*100+"%";
+  $("progTxt").textContent=`${n} of ${N} answered · ${Object.values(st.flag).filter(Boolean).length} flagged`;
+}
+function tick(){
+  if(st.phase==="exam"){
+    const left=st.end-Date.now();
+    $("clockLbl").textContent="Time left";
+    $("clockVal").textContent=fmt(left);
+    $("clock").classList.toggle("low",left<10*60*1000);$("qClock").textContent=fmt(left)+" left";$("qClock").style.color=left<10*60*1000?"var(--red)":"";
+    if(left<=0)finish();
+  }else if(st.phase==="done"){
+    $("clockLbl").textContent="Time used";$("clockVal").textContent=fmt(st.fin-st.start);$("clock").classList.remove("low");
+  }else{$("clockLbl").textContent="Time allowed";$("clockVal").textContent="83:00"}
+}
+function ask(){
+  const un=Q.map((q,i)=>i).filter(i=>!(st.ans[i]||[]).length),fl=Q.map((q,i)=>i).filter(i=>st.flag[i]);
+  $("dlgText").textContent=(un.length?`${un.length} unanswered (${un.slice(0,12).map(i=>i+1).join(", ")}${un.length>12?"…":""}). `:"Every question is answered. ")+(fl.length?`${fl.length} flagged (${fl.map(i=>i+1).join(", ")}).`:"Nothing flagged.")+" Blank answers count as wrong.";
+  $("dlg").classList.remove("hide");
+}
+function finish(){st.phase="done";st.fin=Math.min(Date.now(),st.end);save();results();tick()}
+function bar(label,c,t){const p=t?c/t*100:0;return `<div class="row"><span>${label}</span><div class="tr"><span class="${p<75?"w":""}" style="width:${p}%"></span><i class="mark" style="left:75%"></i></div><span class="v">${c}/${t}</span></div>`}
+function results(){
+  show("vDone");
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,p=Math.round(c/N*100);
+  $("rPct").textContent=p+"%";
+  $("rVerdict").innerHTML=p>=75?'<span class="pass">On track to pass</span>':'<span class="fail">Below the 75% target</span>';
+  $("rLine").textContent=`${c} of ${N} correct · time used ${fmt(st.fin-st.start)} of 83:00`;
+  $("byDiff").innerHTML=["E","M","H"].map(d=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===d);return bar(DIF[d],ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  $("bySec").innerHTML=Object.keys(SEC).map(s=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][0]===s);return bar(SEC[s].replace("Global vs Regional services","Global vs Regional").replace("EC2 Instance Storage","EC2 Storage").replace("Databases & Analytics","Databases"),ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  for(const b of $("filters").children)b.setAttribute("aria-pressed",b.dataset.f===st.filt);
+  const ix=Q.map((q,i)=>i).filter(i=>st.filt==="all"||(st.filt==="flag"?st.flag[i]:!ok[i]));
+  $("review").innerHTML=ix.length?ix.map(i=>{const q=Q[i],a=st.ans[i]||[];return `<article class="rv"><div><span class="tag ${ok[i]?"ok":"no"}">${ok[i]?"Correct":a.length?"Wrong":"Blank"}</span><span class="tag">Q${i+1}</span><span class="tag">${DIF[q[1]]}</span><span class="tag">${SEC[q[0]]}</span>${multi(i)?'<span class="tag">Select TWO</span>':""}${st.flag[i]?'<span class="tag no">Flagged</span>':""}</div><h3 data-t="${i}"></h3><ol>${q[3].map((o,k)=>`<li class="${q[4].includes(k)?"c":a.includes(k)?"x":""}" data-o="${i}-${k}"></li>`).join("")}</ol><p class="exp" data-e="${i}"></p></article>`}).join(""):'<p class="note">Nothing here.</p>';
+  for(const h of $("review").querySelectorAll("[data-t]"))h.textContent=Q[h.dataset.t][2];
+  for(const li of $("review").querySelectorAll("[data-o]")){const [i,k]=li.dataset.o.split("-").map(Number),a=st.ans[i]||[];li.textContent=`${L(k)}. ${Q[i][3][k]}${Q[i][4].includes(k)?"  (correct)":""}${a.includes(k)?"  (your pick)":""}`}
+  for(const e of $("review").querySelectorAll("[data-e]"))e.textContent=Q[e.dataset.e][5];
+}
+function summary(){
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,d=new Date(st.fin).toISOString().slice(0,10);
+  const by=k=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===k);return `${DIF[k]} ${ix.filter(i=>ok[i]).length}/${ix.length}`};
+  const wr=Q.map((q,i)=>i).filter(i=>!ok[i]).map(i=>`Q${i+1} [${DIF[Q[i][1]]}, ${SEC[Q[i][0]]}]: picked ${(st.ans[i]||[]).map(L).join(",")||"blank"}, answer ${Q[i][4].map(L).join(",")}`);
+  return `Domain 3 mock exam (Global vs Regional to Databases), ${d}\nScore ${c}/${N} (${Math.round(c/N*100)}%), time used ${fmt(st.fin-st.start)} of 83:00\n${by("E")} · ${by("M")} · ${by("H")}\nWrong or blank (${wr.length}):\n${wr.join("\n")}`;
+}
+function csv(){
+  const e=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const h="Q#,Section,Difficulty,Type,Question,A,B,C,D,E,Answer,My choice,Result,Explanation";
+  return h+"\n"+Q.map((q,i)=>[i+1,q[0]&&SEC[q[0]],DIF[q[1]],multi(i)?"Select TWO":"Single",q[2],...[0,1,2,3,4].map(k=>q[3][k]||""),q[4].map(L).join(","),(st.ans[i]||[]).map(L).join(","),right(i)?"Correct":"Wrong",q[5]].map(e).join(",")).join("\n");
+}
+async function copy(t,msg){
+  try{await navigator.clipboard.writeText(t);$("copyMsg").textContent=msg;$("copyBox").classList.add("hide")}
+  catch(err){$("copyBox").value=t;$("copyBox").classList.remove("hide");$("copyBox").select();$("copyMsg").textContent="Your browser blocked copying, so the text is in the box below: select it and copy."}
+}
+
+$("startBtn").onclick=()=>{st={phase:"exam",cur:0,ans:{},flag:{},start:Date.now(),end:Date.now()+LIM,fin:0,filt:"wrong"};save();show("vExam");renderQ();tick()};
+$("qOpts").onchange=e=>{const k=+e.target.value,i=st.cur;if(multi(i)){const a=new Set(st.ans[i]||[]);e.target.checked?a.add(k):a.delete(k);st.ans[i]=[...a].sort()}else st.ans[i]=[k];save();for(const l of $("qOpts").querySelectorAll(".opt"))l.classList.toggle("on",l.querySelector("input").checked);renderNav()};
+$("prevBtn").onclick=()=>{if(st.cur>0){st.cur--;save();renderQ()}};
+$("nextBtn").onclick=()=>{if(st.cur<N-1){st.cur++;save();renderQ()}else ask()};
+$("flagBtn").onclick=()=>{st.flag[st.cur]=!st.flag[st.cur];save();renderQ()};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){st.cur=+b.dataset.i;save();renderQ();if(innerWidth<900)$("qText").scrollIntoView({block:"center"})}};
+$("submitBtn").onclick=()=>{renderQ();ask();$("dlg").scrollIntoView({block:"nearest"})};
+$("dlgBack").onclick=()=>$("dlg").classList.add("hide");
+$("dlgGo").onclick=finish;
+$("filters").onclick=e=>{const b=e.target.closest("button");if(b){st.filt=b.dataset.f;save();results()}};
+$("copySum").onclick=()=>copy(summary(),"Summary copied. Paste it into the chat.");
+$("copyCsv").onclick=()=>copy(csv(),"CSV copied: all 60 questions with your choices.");
+$("retake").onclick=()=>{st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};save();show("vStart");tick()};
+
+cover();
+if(st.phase==="exam"){if(Date.now()>=st.end)finish();else{show("vExam");renderQ()}}
+else if(st.phase==="done")results();
+else show("vStart");
+tick();
+const timer=setInterval(tick,1000);
+}
+</script>
+</body>
+</html>

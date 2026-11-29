@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4 Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact exam-room screen
+   IDEA a printed exam booklet paired with an invigilator's clock
+   PICTURE the live question sheet itself, with the clock and answer grid beside it
+   COLOUR white paper, ink #10131a, prussian #0b4f8a for actions, carmine #c1121f for flags and misses
+   TYPE Literata throughout, tabular figures for the clock
+   LAYOUT laptop: sheet left, clock + grid right; phone: clock bar, sheet, grid below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf2);--mute:light-dark(#5a6170,#9aa3b5);--rule:light-dark(#dfe2e8,#262c38);--panel:light-dark(#f6f7f9,#161b23);--blue:light-dark(#0b4f8a,#6aa8e6);--blueb:light-dark(#e6eef7,#14283d);--red:light-dark(#c1121f,#ff6b74);--redb:light-dark(#fbe9ea,#3a1519);--green:light-dark(#1d7a3e,#5fd08a);--greenb:light-dark(#e5f3ea,#14301f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1;white-space:nowrap}
+.clock small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-bottom:6px}
+.clock.low{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.sheet{border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.qtext{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 18px;font-weight:500}
+.pick{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--blue)}
+.opt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--blue)}
+.opt b{flex:none;width:1.4em}
+.opt.on{border-color:var(--blue);background:var(--blueb)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:space-between}
+.btn{min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--rule);background:var(--panel)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:root[data-theme=dark] .btn.main{color:#0f1217}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{color:#0f1217}}
+.btn.flag[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--redb)}
+.side{display:grid;gap:18px;position:sticky;top:16px}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:16px;background:var(--panel)}
+.panel h2{font-size:17px;margin:0 0 10px}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nav button{min-height:36px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+.nav button.ans{background:var(--blueb);border-color:var(--blue)}
+.nav button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nav button.fl::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--rule)}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.fact{border-top:2px solid var(--ink);padding-top:8px}
+.fact strong{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{color:var(--mute);font-size:14px}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin:4px 0}
+.dlg{border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:18px;background:var(--panel)}
+.big{font-size:clamp(56px,9vw,88px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600}
+.pass{color:var(--green)}.fail{color:var(--red)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:14px;background:var(--rule);border-radius:2px;overflow:hidden;position:relative}
+.row .tr span{display:block;height:100%;background:var(--blue)}
+.row .tr span.w{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{border-top:1px solid var(--rule);padding:16px 0}
+.rv h3{font-size:17px;font-weight:500;margin:4px 0 10px;line-height:1.45}
+.rv ol{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:4px}
+.rv li{padding:6px 10px;border-radius:4px;font-size:15px}
+.rv li.c{background:var(--greenb)}
+.rv li.x{background:var(--redb)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);margin-right:6px;white-space:nowrap}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.tag.no{border-color:var(--red);color:var(--red)}
+.exp{color:var(--mute);margin:0;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.hide{display:none!important}
+@media(max-width:900px){.grid,.res{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.nav{grid-template-columns:repeat(8,minmax(0,1fr))}.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:14px}.bar .btn{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.prog span{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Domain 4 mock exam: Billing, Pricing and Support</h1>
+      <p class="sub">60 questions · 83 minutes · single answer and multiple response · CLF-C02 style</p>
+    </div>
+    <div class="clock" id="clock"><small id="clockLbl">Time allowed</small><span id="clockVal">83:00</span></div>
+  </header>
+
+  <!-- START -->
+  <section id="vStart">
+    <div class="grid">
+      <div class="sheet">
+        <p class="qtext">This mock covers Domain 4 of your notes, split into four areas: managing accounts (Organizations, SCPs, Control Tower, RAM, Service Catalog, multi-account practice), pricing and savings (pricing models, Free Plan, what drives cost, network costs, Savings Plans), billing and cost tools (Pricing Calculator, Cost Explorer, Budgets, CUR, tags, Cost Anomaly Detection, Compute Optimizer, Service Quotas) and support (Support plans in both the course lineup and the new December 2025 lineup, Trusted Advisor).</p>
+        <div class="facts">
+          <div class="fact"><strong>60</strong><span>questions</span></div>
+          <div class="fact"><strong>83 min</strong><span>same pace as the real exam</span></div>
+          <div class="fact"><strong>10</strong><span>select-two questions</span></div>
+          <div class="fact"><strong>75%</strong><span>target to pass (45 of 60)</span></div>
+        </div>
+        <ul class="rules">
+          <li>Questions come in mixed order. Difficulty (easy, medium, hard) is shown only on the results page.</li>
+          <li>"Select TWO" questions use checkboxes. As on the real exam, the page won't stop you picking the wrong number, and you only get the mark if both picks are right.</li>
+          <li>No penalty for wrong answers, so answer everything. Flag questions to come back to.</li>
+          <li>When time runs out, the exam submits itself. Your progress is kept if you close the page on this device.</li>
+        </ul>
+        <div class="bar"><span></span><button class="btn main" id="startBtn">Start the exam</button></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>What's covered</h2>
+          <div class="rows" id="coverRows"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="vExam" class="hide">
+    <div class="grid">
+      <div class="sheet">
+        <div class="meta"><span id="qNum"></span><span id="qType"></span><span id="qClock" style="margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap"></span></div>
+        <p class="qtext" id="qText"></p>
+        <ul class="opts" id="qOpts"></ul>
+        <div class="bar">
+          <button class="btn" id="prevBtn">Previous</button>
+          <button class="btn flag" id="flagBtn" aria-pressed="false">Flag for review</button>
+          <button class="btn main" id="nextBtn">Next</button>
+        </div>
+        <div class="dlg hide" id="dlg">
+          <p class="verdict" style="margin:0 0 6px">Submit the exam?</p>
+          <p id="dlgText" style="margin:0 0 12px"></p>
+          <div class="bar" style="margin-top:0"><button class="btn" id="dlgBack">Keep working</button><button class="btn main" id="dlgGo">Submit now</button></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>Answer sheet</h2>
+          <div class="nav" id="nav"></div>
+          <div class="key"><span><i style="background:var(--blueb);border-color:var(--blue)"></i>Answered</span><span><i style="background:var(--red);border-color:var(--red);border-radius:50%"></i>Flagged</span></div>
+          <div class="prog"><span id="progBar" style="width:0"></span></div>
+          <p class="note" id="progTxt" style="margin:8px 0 0"></p>
+        </div>
+        <button class="btn main" id="submitBtn">Review and submit</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="vDone" class="hide">
+    <div class="res">
+      <div>
+        <div class="big" id="rPct"></div>
+        <p class="verdict" id="rVerdict"></p>
+        <p id="rLine" style="margin:4px 0 18px"></p>
+        <div class="panel">
+          <h2>Save your results</h2>
+          <p class="note" style="margin:0 0 10px">Copy a summary of your score and wrong answers (with your picks) to keep in your own error log.</p>
+          <div class="bar" style="margin-top:0;justify-content:flex-start">
+            <button class="btn main" id="copySum">Copy results summary</button>
+            <button class="btn" id="copyCsv">Copy all 60 as CSV</button>
+            <button class="btn" id="retake">Retake</button>
+          </div>
+          <p class="note" id="copyMsg" style="margin:8px 0 0" aria-live="polite"></p>
+          <textarea id="copyBox" class="hide" rows="6" style="width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace" readonly></textarea>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>By difficulty</h2>
+        <div class="rows" id="byDiff"></div>
+        <h2 style="margin-top:20px">By section</h2>
+        <div class="rows" id="bySec"></div>
+        <p class="note" style="margin:12px 0 0">The black tick on each bar marks 75%.</p>
+      </div>
+    </div>
+    <h2 style="font-size:26px;margin:32px 0 0">Review every question</h2>
+    <div class="filters" id="filters">
+      <button class="btn" data-f="wrong" aria-pressed="true">Wrong or blank</button>
+      <button class="btn" data-f="flag" aria-pressed="false">Flagged</button>
+      <button class="btn" data-f="all" aria-pressed="false">All 60</button>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+{
+const SEC={O:"Accounts & Organizations",P:"Pricing & savings",T:"Billing & cost tools",S:"Support & Trusted Advisor"};
+const DIF={E:"Easy",M:"Medium",H:"Hard"};
+// [section, difficulty, question, options, correct indexes, explanation]
+const Q=[
+["O","E","A company has 12 AWS accounts and wants to receive ONE bill with one payment method for all of them. Which service should it use?",["AWS Organizations with consolidated billing","AWS Cost Explorer","AWS Budgets","AWS Pricing Calculator"],[0],"Organizations manages multiple accounts and gives consolidated billing: one payment method, one bill."],
+["T","E","A company wants to estimate the monthly cost of a new architecture BEFORE deploying anything. Which tool should it use?",["AWS Pricing Calculator","AWS Cost Explorer","AWS Cost and Usage Report","AWS Budgets"],[0],"The Pricing Calculator (calculator.aws) estimates the cost of a solution before you build it. Cost Explorer and CUR show costs you've already incurred."],
+["S","E","Which is included with the free AWS Basic Support plan?",["Core AWS Trusted Advisor checks and the AWS Health Dashboard","A designated Technical Account Manager","24/7 phone access to Cloud Support Engineers","The full set of Trusted Advisor checks"],[0],"Basic (free): 24x7 customer service, documentation, whitepapers and forums, core Trusted Advisor checks and the Health Dashboard. No technical support cases."],
+["P","E","Under AWS's pay-as-you-go pricing, which data transfer is generally FREE?",["Data transferred into AWS","Data transferred out of AWS to the internet","Data transferred between Regions","Data transferred between AZs using public IPs"],[0],"Data IN to AWS is free. Data out, between Regions ($0.02/GB) and between AZs ($0.01–0.02/GB) is charged."],
+["O","M","Which TWO are cost benefits of AWS Organizations? (Select TWO)",["Consolidated billing across all accounts","Volume pricing discounts from aggregated usage","Free EC2 instances for member accounts","Removing the need for IAM in member accounts","Unlimited AWS Support cases for every account"],[0,1],"Organizations gives consolidated billing, volume discounts from combined usage (EC2, S3...), and pooling of Reserved Instance and Savings Plans discounts."],
+["T","M","A finance team wants to see how its AWS spending has changed over the last 6 months by service, and forecast the next 3 months. Which tool should it use?",["AWS Cost Explorer","AWS Pricing Calculator","AWS Trusted Advisor","Amazon CloudWatch Logs"],[0],"Cost Explorer visualizes past costs (monthly, hourly or by resource), builds custom reports, recommends Savings Plans and forecasts usage up to 12 months."],
+["S","M","What is the LEAST expensive AWS Support plan (in the lineup covered by the course) that offers 24/7 phone, email and chat access to Cloud Support Engineers?",["Business","Developer","Enterprise On-Ramp","Basic"],[0],"Business is the first 24/7 plan (phone, email, chat), for production workloads. Developer offers business-hours email only. (In the new lineup from December 2025, the nearest equivalent is Business Support+.)"],
+["P","M","Which network traffic is generally FREE on AWS?",["Traffic between EC2 instances in the same Availability Zone using private IP addresses","Traffic between Availability Zones using public IP addresses","Traffic between two AWS Regions","Traffic from EC2 to the internet"],[0],"Same-AZ traffic over private IPs is free. Between AZs it's $0.01/GB with private IPs and $0.02/GB with public or Elastic IPs; between Regions $0.02/GB."],
+["O","H","Which statement about Service Control Policies (SCPs) is correct?",["SCPs do not apply to the management (master) account","SCPs grant permissions to IAM users in member accounts","SCPs allow all actions by default","SCPs do not apply to the root user of member accounts"],[0],"SCPs restrict member accounts (including their root users), never the management account. They don't grant permissions by themselves and need an explicit Allow."],
+["T","M","A company wants an email when its AWS costs are FORECAST to exceed $5,000 this month. Which service should it use?",["AWS Budgets","Amazon CloudWatch billing alarm","AWS Cost and Usage Report","AWS Pricing Calculator"],[0],"Budgets alert when actual or FORECASTED costs exceed a budget (up to 5 SNS notifications per budget). CloudWatch billing alarms only track actual cost."],
+["S","M","A production system is DOWN. Which is the cheapest support plan (in the course lineup) that guarantees a response in under 1 hour?",["Business","Developer","Enterprise On-Ramp","Enterprise"],[0],"Business: production system impaired < 4 hours, production system down < 1 hour. Enterprise On-Ramp adds < 30 min for business-critical down; Enterprise < 15 min."],
+["P","E","AWS EC2 Reserved Instances are an example of which AWS pricing model?",["Save when you reserve","Pay less by using more","Pay as you go","Pay less as AWS grows"],[0],"Four models: pay as you go, save when you reserve (EC2 RIs, DynamoDB Reserved Capacity, ElastiCache Reserved Nodes, RDS RIs, Redshift Reserved Nodes), pay less by using more (volume discounts), pay less as AWS grows."],
+["O","M","A company wants to stop ALL accounts in its Development OU from using Amazon EMR, whatever IAM permissions their users have. What should it use?",["A Service Control Policy attached to the Development OU","An IAM policy in the management account","AWS Budgets","AWS Trusted Advisor"],[0],"SCPs allow-list or deny-list actions at the OU or account level and apply to all users and roles in those accounts, including root."],
+["T","H","Which TWO are types of budgets you can create in AWS Budgets? (Select TWO)",["Usage budget","Reservation budget","Security budget","Latency budget","IAM budget"],[0,1],"The four budget types are Usage, Cost, Reservation and Savings Plans. Budgets can also track RI utilization for EC2, ElastiCache, RDS and Redshift."],
+["S","H","Which support plan (in the course lineup) offers a POOL of Technical Account Managers and a response in under 30 minutes when a business-critical system is down?",["Enterprise On-Ramp","Enterprise","Business","Developer"],[0],"Enterprise On-Ramp: pool of TAMs, Concierge Support, < 30 min for business-critical system down. Enterprise: designated TAM, < 15 min."],
+["P","M","Which TWO services let customers reserve capacity for a discount? (Select TWO)",["Amazon RDS","Amazon ElastiCache","Amazon S3 Standard","AWS IAM","Amazon Route 53"],[0,1],"Reservations exist for EC2 Reserved Instances, DynamoDB Reserved Capacity, ElastiCache Reserved Nodes, RDS Reserved Instances and Redshift Reserved Nodes."],
+["O","M","Which service helps a company set up and govern a secure, compliant multi-account environment based on best practices in a few clicks, with guardrails and a compliance dashboard?",["AWS Control Tower","AWS Service Catalog","AWS Resource Access Manager","AWS Cost Explorer"],[0],"Control Tower runs on top of Organizations: it sets up accounts, applies SCPs, automates policy management with guardrails (controls), detects and remediates violations, and has a compliance dashboard."],
+["T","M","Which billing data source gives the MOST comprehensive, line-item cost and usage data, which can be analyzed with Amazon Athena or QuickSight?",["AWS Cost and Usage Report (CUR)","AWS Billing Dashboard","AWS Pricing Calculator","AWS Budgets"],[0],"The CUR is the most detailed dataset: hourly or daily line items, RI metadata and tags, analyzed with Athena, Redshift or QuickSight."],
+["S","H","Which TWO features are included with the Enterprise Support plan? (Select TWO)",["A designated Technical Account Manager (TAM)","Well-Architected and Operations Reviews","It is free of charge","Support by business-hours email only","Core Trusted Advisor checks only"],[0,1],"Enterprise: designated TAM, Concierge Support Team, Infrastructure Event Management, Well-Architected and Operations Reviews, < 15 min for business-critical down, full Trusted Advisor."],
+["P","H","A company runs an Amazon ECS cluster using the EC2 launch type. What does it pay for ECS itself?",["Nothing extra; it pays for the underlying EC2 instances and resources","A per-container hourly fee","The vCPU and memory allocated to each task, like Fargate","A flat monthly fee per cluster"],[0],"ECS with the EC2 launch type has no extra fee: you pay for the EC2 resources. With Fargate you pay for the vCPU and memory allocated."],
+["O","M","A company wants to share VPC subnets and a Transit Gateway it owns with other accounts in its organization, instead of creating duplicates. Which service should it use?",["AWS Resource Access Manager (RAM)","AWS Service Catalog","AWS Control Tower","AWS Organizations consolidated billing"],[0],"RAM shares resources you own (Aurora, VPC subnets, Transit Gateway, Route 53, EC2 Dedicated Hosts, License Manager configurations) with other accounts to avoid duplication."],
+["T","H","Which service uses machine learning to learn a company's normal spending pattern and alert on unusual spikes, WITHOUT the company setting any thresholds?",["AWS Cost Anomaly Detection","AWS Budgets","Amazon CloudWatch billing alarms","AWS Pricing Calculator"],[0],"Cost Anomaly Detection uses ML to spot one-time spikes or continuous increases with no thresholds needed, with root-cause analysis and SNS alerts or summaries."],
+["S","H","Which TWO are categories of checks in AWS Trusted Advisor? (Select TWO)",["Cost optimization","Fault tolerance","Marketing performance","Code quality","Sales forecasting"],[0,1],"The 6 categories: Cost optimization, Performance, Security, Fault tolerance, Service limits, Operational excellence."],
+["P","M","Which TWO factors affect the cost of Amazon S3? (Select TWO)",["The storage class used","Data transferred out of the S3 Region","The number of IAM users in the account","Data transferred into S3 from the internet","The length of the bucket name"],[0,1],"S3 cost depends on storage class, the number and size of objects, number and type of requests, data transfer OUT of the Region, Transfer Acceleration and lifecycle transitions. Data in is free."],
+["O","H","Bob's account has no Reserved Instances. Susan's account has 5 unused EC2 Reserved Instances that match Bob's instances. Both accounts are in the same AWS Organization with RI sharing on. What happens?",["Bob's matching instances can receive the RI discount from Susan's unused reservations","Bob pays full On-Demand prices, because RIs never leave the account that bought them","Susan's RIs are cancelled and refunded","Bob must buy the RIs from Susan in the Reserved Instance Marketplace"],[0],"With consolidated billing, Reserved Instance and Savings Plans discounts are pooled across accounts. The management account can turn off RI sharing for any account."],
+["T","M","Where is the Amazon CloudWatch billing metric (Total Estimated Charge) stored for creating a billing alarm?",["In the us-east-1 Region only, covering worldwide charges","In every Region, each showing only that Region's charges","In AWS Budgets","In the AWS Cost and Usage Report"],[0],"Billing data for CloudWatch alarms lives in us-east-1 and covers worldwide costs. It tracks actual cost, not projected."],
+["S","M","Which AWS Support plan is suitable for experimenting or testing on AWS, with business-hours email access to Cloud Support Associates?",["Developer","Business","Enterprise","Basic"],[0],"Developer: business-hours email, unlimited cases, 1 primary contact; general guidance < 24 business hours, system impaired < 12 business hours."],
+["P","H","A company uses Amazon SageMaker heavily and wants to commit to a consistent amount of usage for 1 or 3 years for a discount. Which option fits?",["Machine Learning Savings Plan","Compute Savings Plan","EC2 Instance Savings Plan","DynamoDB Reserved Capacity"],[0],"There are three Savings Plans: EC2 Savings Plan (up to 72%, one family in a Region), Compute Savings Plan (up to 66%, EC2 + Fargate + Lambda) and Machine Learning Savings Plan (SageMaker)."],
+["O","M","A company wants to let new developers launch only pre-approved, properly tagged and configured resources through a self-service portal. Which service should it use?",["AWS Service Catalog","AWS Control Tower","AWS Marketplace","AWS Resource Access Manager"],[0],"Service Catalog: admins create products (CloudFormation templates) in portfolios with IAM access; users launch only the authorized, pre-configured products."],
+["T","M","A company tags every resource with \"Department\" and wants its billing reports broken down by department. What must it do?",["Activate the Department tag as a cost allocation tag","Create a separate AWS Region per department","Open a support case for each department","Use the AWS Pricing Calculator"],[0],"Cost allocation tags show up in billing reports. AWS-generated tags start with aws: (e.g. aws:createdBy); user-defined tags start with user:."],
+["S","M","Which tool gives a high-level assessment of an AWS account with recommendations on cost, performance, security, fault tolerance, service limits and operational excellence, without installing anything?",["AWS Trusted Advisor","AWS Config","Amazon Inspector","AWS CloudTrail"],[0],"Trusted Advisor assesses your account against best practices in 6 categories. Basic and Developer get core checks; Business and above get all checks plus the Support API."],
+["P","M","What does a customer commit to when buying a Savings Plan?",["A consistent amount of usage in dollars per hour for 1 or 3 years","A specific number of EC2 instances in one AZ","A fixed monthly bill regardless of usage","A minimum amount of S3 storage"],[0],"Savings Plans commit to $/hour (e.g. $10/hour) for 1 or 3 years. Usage above the commitment is billed On-Demand; set them up from the Cost Explorer console."],
+["O","H","A company believes its AWS account has been compromised. Which TWO actions should it take FIRST? (Select TWO)",["Change the root user password","Delete or rotate all passwords and access keys","Make all S3 buckets public to check them","Disable AWS CloudTrail","Close the account immediately without investigating"],[0,1],"If compromised: change the root password, delete and rotate all passwords and keys, and contact AWS Support. Keep CloudTrail on to investigate."],
+["T","M","Which service uses machine learning on CloudWatch metrics to recommend right-sized EC2 instances, Auto Scaling groups, EBS volumes and Lambda functions?",["AWS Compute Optimizer","AWS Cost Anomaly Detection","AWS Pricing Calculator","AWS Service Quotas"],[0],"Compute Optimizer finds over- and under-provisioned resources and can lower costs by up to 25%; recommendations can be exported to S3."],
+["S","H","Which TWO are available only with the Business Support plan or higher, rather than with Basic or Developer? (Select TWO)",["The full set of Trusted Advisor checks","Programmatic access to Trusted Advisor through the AWS Support API","AWS documentation and whitepapers","The AWS Health Dashboard","Core Trusted Advisor checks"],[0,1],"Basic and Developer get core Trusted Advisor checks; Business and above get the full set plus programmatic access via the AWS Support API. Docs and the Health Dashboard are included with Basic."],
+["P","H","How is backup storage for Amazon RDS charged?",["Backup storage is free up to 100% of the database storage in a Region; extra is charged","All RDS backups are charged per GB from the first byte","RDS backups are always free with no limit","RDS backups are charged per database engine license"],[0],"RDS: pay per hour (engine, size, memory class), On-Demand or Reserved, with backup storage free up to 100% of your database storage in the Region. Storage, I/O and data out are extra."],
+["O","E","How can a company group the accounts in AWS Organizations, for example by business unit or by environment?",["Organizational Units (OUs)","IAM groups","Resource Groups","VPC subnets"],[0],"Accounts are grouped into Organizational Units (OUs): by business unit (Finance, HR), environment (Dev, Prod) or project. SCPs can be attached to OUs."],
+["T","E","Which tool gives a high-level overview of an account's current charges and its Free Tier usage?",["The AWS Billing Dashboard","AWS Cost and Usage Report","AWS Compute Optimizer","AWS Pricing Calculator"],[0],"The Billing Dashboard is the high-level overview of costs, including Free Tier usage."],
+["S","M","Under the new AWS Support plans introduced in December 2025, which plan starts at $29 per month with a 30-minute response for critical cases?",["Business Support+","Unified Operations Support","Enterprise Support","Developer Support"],[0],"New lineup: Basic (free), Business Support+ (from $29/month, 30 min critical), Enterprise ($5,000/month, 15 min, designated TAM), Unified Operations ($50,000/month, 5 min). Developer, classic Business and Enterprise On-Ramp retire on 1 January 2027."],
+["P","M","A new AWS customer chooses the Free Plan. What does it receive?",["Up to $200 in credits, with the plan ending after 6 months or when the credits run out","Unlimited free usage of every service for 12 months","Free Enterprise Support for one year","Free EC2 Reserved Instances for 3 years"],[0],"New accounts get up to $200 in credits and pick a Free or Paid Plan. The Free Plan ends after 6 months or when credits are used, with no charges. Always Free limits (e.g. Lambda 1M requests/month) apply to both."],
+["T","M","An application is about to hit the limit on concurrent Lambda executions for the account. Which service can alert the company and let it request an increase?",["AWS Service Quotas","AWS Budgets","AWS Cost Explorer","AWS Artifact"],[0],"Service Quotas notifies you when you're close to a quota threshold (with CloudWatch alarms) and lets you request an increase."],
+["O","H","Which TWO statements about AWS Control Tower are correct? (Select TWO)",["It runs on top of AWS Organizations and sets up SCPs automatically","It uses guardrails (controls) to detect and remediate policy violations","It replaces the need for IAM","It is a billing and invoicing tool","It only works with a single AWS account"],[0,1],"Control Tower automates a best-practice multi-account setup on top of Organizations, applying SCPs and guardrails, with an interactive compliance dashboard."],
+["S","H","Which support plans include the Concierge Support Team for billing and account questions, in the course lineup?",["Enterprise On-Ramp and Enterprise","Basic and Developer","Developer and Business","Business only"],[0],"The Concierge Support Team (billing and account experts) comes with Enterprise On-Ramp and Enterprise."],
+["P","H","Two EC2 instances in DIFFERENT Availability Zones of the same Region exchange a lot of data. How can the company lower the data transfer cost?",["Communicate using private IP addresses instead of public or Elastic IPs","Use public IP addresses instead of private IPs","Move one instance to another Region","Enable S3 Transfer Acceleration"],[0],"Between AZs, private IPs cost $0.01/GB vs $0.02/GB for public or Elastic IPs. Same AZ with private IPs is free, but you give up high availability."],
+["T","H","A company already set up a CloudWatch billing alarm, but now wants alerts based on FORECASTED spend and on Reserved Instance utilization. Which service should it add?",["AWS Budgets","AWS Cost and Usage Report","AWS Pricing Calculator","AWS Trusted Advisor"],[0],"Billing alarms only track actual charges. Budgets alert on actual or forecasted costs and track usage, reservations and Savings Plans."],
+["S","M","Which user can change or cancel an account's AWS Support plan?",["The AWS account root user","Any IAM user with read-only access","Only the AWS Technical Account Manager","AWS Support engineers"],[0],"Changing or canceling the Support plan is a root-only task. Re-test from your error log (Q113)."],
+["P","E","Under the AWS Free Tier, which is an example of an \"Always Free\" offer?",["AWS Lambda: 1 million requests per month","Unlimited Amazon EC2 instances","Unlimited Amazon S3 storage","Enterprise Support"],[0],"Always Free applies to both Free and Paid plans with monthly limits, e.g. Lambda 1,000,000 requests and 400,000 GB-seconds, DynamoDB 25 GB."],
+["O","M","As a multi-account best practice, where should CloudTrail logs from all accounts be sent?",["To a central S3 bucket in a dedicated logging account","To each developer's laptop","Into the management account's IAM users","Nowhere; logs should be kept only in each account"],[0],"Best practices: an isolated logging account, CloudTrail logs from all accounts to a central S3 location, CloudWatch Logs to a central logging account, and tagging standards for billing."],
+["T","M","A company wants to organize resources that share the tag \"Project=Phoenix\" into one view and bulk-edit tags. What should it use?",["AWS Resource Groups and Tag Editor","AWS Cost Anomaly Detection","AWS Service Quotas","AWS Pricing Calculator"],[0],"Tags (Name, Environment, Team...) group resources into Resource Groups; the Tag Editor manages tags in bulk. CloudFormation can tag all stack resources the same way."],
+["S","E","Which plan level is designed for mission-critical workloads, with a designated TAM and a response under 15 minutes for business-critical system down?",["Enterprise","Business","Developer","Basic"],[0],"Enterprise is for mission-critical workloads: designated TAM, < 15 min for business-critical down, Concierge, IEM, reviews."],
+["P","M","Which TWO factors affect the cost of Amazon EBS? (Select TWO)",["The volume type and GB provisioned per month","Snapshot storage per GB per month","Inbound data transfer to the volume","The number of IAM users","The AMI's name"],[0,1],"EBS cost: volume type, GB provisioned per month, provisioned IOPS (io volumes), snapshots per GB per month, and outbound data transfer. Inbound is free."],
+["T","H","Which statement about cost allocation tags is correct?",["AWS-generated tags start with the prefix aws:, and user-defined tags start with user:","Cost allocation tags are applied automatically to every resource","Tags can only be used for security, not billing","Cost allocation tags work only in us-east-1"],[0],"Cost allocation tags track costs in detail. aws: = AWS-generated (e.g. aws:createdBy); user: = user-defined. They must be activated to appear in reports."],
+["S","M","Under the new support lineup, when do the Developer, classic Business and Enterprise On-Ramp plans stop being available to existing customers?",["1 January 2027","1 January 2026","They remain available forever","31 December 2025"],[0],"Since 2 December 2025 there's a new lineup; Developer, classic Business and Enterprise On-Ramp remain for existing customers until 1 January 2027 (still in GovCloud)."],
+["O","E","What is the main account in an AWS Organization called?",["The management account","The root user","The billing user","The service-linked account"],[0],"The main account is the management (formerly master) account. Organizations is a global service and has an API to create accounts automatically."],
+["T","H","A company wants to choose the right Savings Plan based on its recent usage. Where does AWS provide Savings Plans recommendations and purchase?",["The AWS Cost Explorer console","The AWS Pricing Calculator","AWS Service Catalog","AWS Trusted Advisor only"],[0],"Savings Plans are recommended and purchased from Cost Explorer, which also helps you choose an optimal plan based on past usage."],
+["P","H","How does Amazon CloudFront pricing work?",["It varies by geographic region of the edge locations, by data transfer out (with volume discounts) and by number of HTTP/HTTPS requests","It is a flat fee per distribution per month","It is free because edge locations are global","It is charged per EC2 instance behind the distribution"],[0],"CloudFront costs differ by geographic region, data transfer out (volume discounts) and the number of HTTP/HTTPS requests."],
+["S","H","With the Developer plan in the course lineup, what is the response time for a 'system impaired' case?",["Under 12 business hours","Under 4 hours","Under 1 hour","Under 15 minutes"],[0],"Developer: general guidance < 24 business hours, system impaired < 12 business hours. Business adds production impaired < 4 hrs and production down < 1 hr."],
+["P","E","AWS Lambda charges only while code is running, with no upfront commitment. Which pricing model is this?",["Pay as you go","Save when you reserve","Pay less by using more","Pay less as AWS grows"],[0],"Pay as you go: pay only for what you use, staying agile and responsive to change."],
+["S","E","Which AWS Support plan is free for every AWS account?",["Basic","Developer","Business","Enterprise On-Ramp"],[0],"Basic Support is free and included for every account: 24x7 customer service, documentation, forums, core Trusted Advisor checks and the Health Dashboard."],
+["O","M","Which is a valid reason to use multiple AWS accounts in an organization?",["To isolate environments such as dev, test and prod, and to separate regulatory requirements","To avoid paying for any resources","To get unlimited service quotas in one account","To bypass Service Control Policies"],[0],"Multi-account strategies: separate departments, cost centers, dev/test/prod, regulatory needs (with SCPs), resource isolation, separate service limits and an isolated logging account."]
+];
+// shuffle each question's options with a fixed seed so letters are stable between visits
+{let s=20261127;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(const q of Q){const ord=q[3].map((o,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
+q[3]=ord.map(k=>q[3][k]);q[4]=q[4].map(c=>ord.indexOf(c)).sort()}}
+const N=Q.length,LIM=83*60*1000,KEY="d4mock-v1";
+const L=i=>"ABCDE"[i];
+const $=id=>document.getElementById(id);
+let st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.phase)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+const fmt=ms=>{ms=Math.max(0,ms);const t=Math.round(ms/1000);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const right=i=>{const a=(st.ans[i]||[]).slice().sort(),c=Q[i][4];return a.length===c.length&&a.every((v,k)=>v===c[k])};
+const multi=i=>Q[i][4].length>1;
+
+function cover(){
+  const rows=Object.keys(SEC).map(k=>{const n=Q.filter(q=>q[0]===k).length;return `<div class="row"><span>${SEC[k]}</span><div class="tr"><span style="width:${n/N*100*2.6}%"></span></div><span class="v">${n} q</span></div>`});
+  $("coverRows").innerHTML=rows.join("");
+}
+function show(v){for(const x of ["vStart","vExam","vDone"])$(x).classList.toggle("hide",x!==v)}
+function renderQ(){
+  const i=st.cur,q=Q[i],m=multi(i),a=st.ans[i]||[];
+  $("qNum").textContent=`Question ${i+1} of ${N}`;
+  $("qType").innerHTML=m?'<span class="pick">Select TWO</span>':"Select ONE";
+  $("qText").textContent=q[2];
+  $("qOpts").innerHTML=q[3].map((o,k)=>`<li><label class="opt${a.includes(k)?" on":""}"><input type="${m?"checkbox":"radio"}" name="o" id="o${k}" value="${k}"${a.includes(k)?" checked":""}><b>${L(k)}.</b><span></span></label></li>`).join("");
+  [...$("qOpts").querySelectorAll("span")].forEach((s,k)=>s.textContent=q[3][k]);
+  $("flagBtn").setAttribute("aria-pressed",!!st.flag[i]);
+  $("flagBtn").textContent=st.flag[i]?"Flagged":"Flag for review";
+  $("prevBtn").disabled=i===0;
+  $("nextBtn").textContent=i===N-1?"Review and submit":"Next";
+  $("dlg").classList.add("hide");
+  renderNav();
+}
+function renderNav(){
+  $("nav").innerHTML=Q.map((q,i)=>`<button data-i="${i}" class="${(st.ans[i]||[]).length?"ans":""} ${st.flag[i]?"fl":""} ${i===st.cur?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  const n=Object.values(st.ans).filter(a=>a.length).length;
+  $("progBar").style.width=n/N*100+"%";
+  $("progTxt").textContent=`${n} of ${N} answered · ${Object.values(st.flag).filter(Boolean).length} flagged`;
+}
+function tick(){
+  if(st.phase==="exam"){
+    const left=st.end-Date.now();
+    $("clockLbl").textContent="Time left";
+    $("clockVal").textContent=fmt(left);
+    $("clock").classList.toggle("low",left<10*60*1000);$("qClock").textContent=fmt(left)+" left";$("qClock").style.color=left<10*60*1000?"var(--red)":"";
+    if(left<=0)finish();
+  }else if(st.phase==="done"){
+    $("clockLbl").textContent="Time used";$("clockVal").textContent=fmt(st.fin-st.start);$("clock").classList.remove("low");
+  }else{$("clockLbl").textContent="Time allowed";$("clockVal").textContent="83:00"}
+}
+function ask(){
+  const un=Q.map((q,i)=>i).filter(i=>!(st.ans[i]||[]).length),fl=Q.map((q,i)=>i).filter(i=>st.flag[i]);
+  $("dlgText").textContent=(un.length?`${un.length} unanswered (${un.slice(0,12).map(i=>i+1).join(", ")}${un.length>12?"…":""}). `:"Every question is answered. ")+(fl.length?`${fl.length} flagged (${fl.map(i=>i+1).join(", ")}).`:"Nothing flagged.")+" Blank answers count as wrong.";
+  $("dlg").classList.remove("hide");
+}
+function finish(){st.phase="done";st.fin=Math.min(Date.now(),st.end);save();results();tick()}
+function bar(label,c,t){const p=t?c/t*100:0;return `<div class="row"><span>${label}</span><div class="tr"><span class="${p<75?"w":""}" style="width:${p}%"></span><i class="mark" style="left:75%"></i></div><span class="v">${c}/${t}</span></div>`}
+function results(){
+  show("vDone");
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,p=Math.round(c/N*100);
+  $("rPct").textContent=p+"%";
+  $("rVerdict").innerHTML=p>=75?'<span class="pass">On track to pass</span>':'<span class="fail">Below the 75% target</span>';
+  $("rLine").textContent=`${c} of ${N} correct · time used ${fmt(st.fin-st.start)} of 83:00`;
+  $("byDiff").innerHTML=["E","M","H"].map(d=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===d);return bar(DIF[d],ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  $("bySec").innerHTML=Object.keys(SEC).map(s=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][0]===s);return bar(SEC[s].replace("Accounts & Organizations","Accounts").replace("Pricing & savings","Pricing").replace("Billing & cost tools","Cost tools").replace("Support & Trusted Advisor","Support"),ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  for(const b of $("filters").children)b.setAttribute("aria-pressed",b.dataset.f===st.filt);
+  const ix=Q.map((q,i)=>i).filter(i=>st.filt==="all"||(st.filt==="flag"?st.flag[i]:!ok[i]));
+  $("review").innerHTML=ix.length?ix.map(i=>{const q=Q[i],a=st.ans[i]||[];return `<article class="rv"><div><span class="tag ${ok[i]?"ok":"no"}">${ok[i]?"Correct":a.length?"Wrong":"Blank"}</span><span class="tag">Q${i+1}</span><span class="tag">${DIF[q[1]]}</span><span class="tag">${SEC[q[0]]}</span>${multi(i)?'<span class="tag">Select TWO</span>':""}${st.flag[i]?'<span class="tag no">Flagged</span>':""}</div><h3 data-t="${i}"></h3><ol>${q[3].map((o,k)=>`<li class="${q[4].includes(k)?"c":a.includes(k)?"x":""}" data-o="${i}-${k}"></li>`).join("")}</ol><p class="exp" data-e="${i}"></p></article>`}).join(""):'<p class="note">Nothing here.</p>';
+  for(const h of $("review").querySelectorAll("[data-t]"))h.textContent=Q[h.dataset.t][2];
+  for(const li of $("review").querySelectorAll("[data-o]")){const [i,k]=li.dataset.o.split("-").map(Number),a=st.ans[i]||[];li.textContent=`${L(k)}. ${Q[i][3][k]}${Q[i][4].includes(k)?"  (correct)":""}${a.includes(k)?"  (your pick)":""}`}
+  for(const e of $("review").querySelectorAll("[data-e]"))e.textContent=Q[e.dataset.e][5];
+}
+function summary(){
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,d=new Date(st.fin).toISOString().slice(0,10);
+  const by=k=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===k);return `${DIF[k]} ${ix.filter(i=>ok[i]).length}/${ix.length}`};
+  const wr=Q.map((q,i)=>i).filter(i=>!ok[i]).map(i=>`Q${i+1} [${DIF[Q[i][1]]}, ${SEC[Q[i][0]]}]: picked ${(st.ans[i]||[]).map(L).join(",")||"blank"}, answer ${Q[i][4].map(L).join(",")}`);
+  return `Domain 4 mock exam (Billing, Pricing & Support), ${d}\nScore ${c}/${N} (${Math.round(c/N*100)}%), time used ${fmt(st.fin-st.start)} of 83:00\n${by("E")} · ${by("M")} · ${by("H")}\nWrong or blank (${wr.length}):\n${wr.join("\n")}`;
+}
+function csv(){
+  const e=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const h="Q#,Section,Difficulty,Type,Question,A,B,C,D,E,Answer,My choice,Result,Explanation";
+  return h+"\n"+Q.map((q,i)=>[i+1,q[0]&&SEC[q[0]],DIF[q[1]],multi(i)?"Select TWO":"Single",q[2],...[0,1,2,3,4].map(k=>q[3][k]||""),q[4].map(L).join(","),(st.ans[i]||[]).map(L).join(","),right(i)?"Correct":"Wrong",q[5]].map(e).join(",")).join("\n");
+}
+async function copy(t,msg){
+  try{await navigator.clipboard.writeText(t);$("copyMsg").textContent=msg;$("copyBox").classList.add("hide")}
+  catch(err){$("copyBox").value=t;$("copyBox").classList.remove("hide");$("copyBox").select();$("copyMsg").textContent="Your browser blocked copying, so the text is in the box below: select it and copy."}
+}
+
+$("startBtn").onclick=()=>{st={phase:"exam",cur:0,ans:{},flag:{},start:Date.now(),end:Date.now()+LIM,fin:0,filt:"wrong"};save();show("vExam");renderQ();tick()};
+$("qOpts").onchange=e=>{const k=+e.target.value,i=st.cur;if(multi(i)){const a=new Set(st.ans[i]||[]);e.target.checked?a.add(k):a.delete(k);st.ans[i]=[...a].sort()}else st.ans[i]=[k];save();for(const l of $("qOpts").querySelectorAll(".opt"))l.classList.toggle("on",l.querySelector("input").checked);renderNav()};
+$("prevBtn").onclick=()=>{if(st.cur>0){st.cur--;save();renderQ()}};
+$("nextBtn").onclick=()=>{if(st.cur<N-1){st.cur++;save();renderQ()}else ask()};
+$("flagBtn").onclick=()=>{st.flag[st.cur]=!st.flag[st.cur];save();renderQ()};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){st.cur=+b.dataset.i;save();renderQ();if(innerWidth<900)$("qText").scrollIntoView({block:"center"})}};
+$("submitBtn").onclick=()=>{renderQ();ask();$("dlg").scrollIntoView({block:"nearest"})};
+$("dlgBack").onclick=()=>$("dlg").classList.add("hide");
+$("dlgGo").onclick=finish;
+$("filters").onclick=e=>{const b=e.target.closest("button");if(b){st.filt=b.dataset.f;save();results()}};
+$("copySum").onclick=()=>copy(summary(),"Summary copied. Paste it into the chat.");
+$("copyCsv").onclick=()=>copy(csv(),"CSV copied: all 60 questions with your choices.");
+$("retake").onclick=()=>{st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};save();show("vStart");tick()};
+
+cover();
+if(st.phase==="exam"){if(Date.now()>=st.end)finish();else{show("vExam");renderQ()}}
+else if(st.phase==="done")results();
+else show("vStart");
+tick();
+const timer=setInterval(tick,1000);
+}
+</script>
+</body>
+</html>

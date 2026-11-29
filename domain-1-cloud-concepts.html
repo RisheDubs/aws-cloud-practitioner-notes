@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact exam-room screen
+   IDEA a printed exam booklet paired with an invigilator's clock
+   PICTURE the live question sheet itself, with the clock and answer grid beside it
+   COLOUR white paper, ink #10131a, prussian #0b4f8a for actions, carmine #c1121f for flags and misses
+   TYPE Literata throughout, tabular figures for the clock
+   LAYOUT laptop: sheet left, clock + grid right; phone: clock bar, sheet, grid below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf2);--mute:light-dark(#5a6170,#9aa3b5);--rule:light-dark(#dfe2e8,#262c38);--panel:light-dark(#f6f7f9,#161b23);--blue:light-dark(#0b4f8a,#6aa8e6);--blueb:light-dark(#e6eef7,#14283d);--red:light-dark(#c1121f,#ff6b74);--redb:light-dark(#fbe9ea,#3a1519);--green:light-dark(#1d7a3e,#5fd08a);--greenb:light-dark(#e5f3ea,#14301f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1;white-space:nowrap}
+.clock small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-bottom:6px}
+.clock.low{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.sheet{border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.qtext{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 18px;font-weight:500}
+.pick{font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--blue)}
+.opt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--blue)}
+.opt b{flex:none;width:1.4em}
+.opt.on{border-color:var(--blue);background:var(--blueb)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:space-between}
+.btn{min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--rule);background:var(--panel)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:root[data-theme=dark] .btn.main{color:#0f1217}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{color:#0f1217}}
+.btn.flag[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--redb)}
+.side{display:grid;gap:18px;position:sticky;top:16px}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:16px;background:var(--panel)}
+.panel h2{font-size:17px;margin:0 0 10px}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nav button{min-height:36px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+.nav button.ans{background:var(--blueb);border-color:var(--blue)}
+.nav button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nav button.fl::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--rule)}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.fact{border-top:2px solid var(--ink);padding-top:8px}
+.fact strong{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{color:var(--mute);font-size:14px}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin:4px 0}
+.dlg{border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:18px;background:var(--panel)}
+.big{font-size:clamp(56px,9vw,88px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600}
+.pass{color:var(--green)}.fail{color:var(--red)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:14px;background:var(--rule);border-radius:2px;overflow:hidden;position:relative}
+.row .tr span{display:block;height:100%;background:var(--blue)}
+.row .tr span.w{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{border-top:1px solid var(--rule);padding:16px 0}
+.rv h3{font-size:17px;font-weight:500;margin:4px 0 10px;line-height:1.45}
+.rv ol{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:4px}
+.rv li{padding:6px 10px;border-radius:4px;font-size:15px}
+.rv li.c{background:var(--greenb)}
+.rv li.x{background:var(--redb)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);margin-right:6px;white-space:nowrap}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.tag.no{border-color:var(--red);color:var(--red)}
+.exp{color:var(--mute);margin:0;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.hide{display:none!important}
+@media(max-width:900px){.grid,.res{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.nav{grid-template-columns:repeat(8,minmax(0,1fr))}.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:14px}.bar .btn{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.prog span{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Domain 1 mock exam: Cloud Concepts</h1>
+      <p class="sub">60 questions · 83 minutes · single answer and multiple response · CLF-C02 style</p>
+    </div>
+    <div class="clock" id="clock"><small id="clockLbl">Time allowed</small><span id="clockVal">83:00</span></div>
+  </header>
+
+  <!-- START -->
+  <section id="vStart">
+    <div class="grid">
+      <div class="sheet">
+        <p class="qtext">This mock covers everything in Domain 1 of your notes: what cloud computing is, global infrastructure basics, the shared responsibility model, and architecting and the AWS ecosystem (Well-Architected, CAF, migration, support resources).</p>
+        <div class="facts">
+          <div class="fact"><strong>60</strong><span>questions</span></div>
+          <div class="fact"><strong>83 min</strong><span>same pace as the real exam</span></div>
+          <div class="fact"><strong>10</strong><span>select-two questions</span></div>
+          <div class="fact"><strong>75%</strong><span>target to pass (45 of 60)</span></div>
+        </div>
+        <ul class="rules">
+          <li>Questions come in mixed order. Difficulty (easy, medium, hard) is shown only on the results page.</li>
+          <li>"Select TWO" questions use checkboxes. As on the real exam, the page won't stop you picking the wrong number, and you only get the mark if both picks are right.</li>
+          <li>No penalty for wrong answers, so answer everything. Flag questions to come back to.</li>
+          <li>When time runs out, the exam submits itself. Your progress is kept if you close the page on this device.</li>
+        </ul>
+        <div class="bar"><span></span><button class="btn main" id="startBtn">Start the exam</button></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>What's covered</h2>
+          <div class="rows" id="coverRows"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="vExam" class="hide">
+    <div class="grid">
+      <div class="sheet">
+        <div class="meta"><span id="qNum"></span><span id="qType"></span><span id="qClock" style="margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap"></span></div>
+        <p class="qtext" id="qText"></p>
+        <ul class="opts" id="qOpts"></ul>
+        <div class="bar">
+          <button class="btn" id="prevBtn">Previous</button>
+          <button class="btn flag" id="flagBtn" aria-pressed="false">Flag for review</button>
+          <button class="btn main" id="nextBtn">Next</button>
+        </div>
+        <div class="dlg hide" id="dlg">
+          <p class="verdict" style="margin:0 0 6px">Submit the exam?</p>
+          <p id="dlgText" style="margin:0 0 12px"></p>
+          <div class="bar" style="margin-top:0"><button class="btn" id="dlgBack">Keep working</button><button class="btn main" id="dlgGo">Submit now</button></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>Answer sheet</h2>
+          <div class="nav" id="nav"></div>
+          <div class="key"><span><i style="background:var(--blueb);border-color:var(--blue)"></i>Answered</span><span><i style="background:var(--red);border-color:var(--red);border-radius:50%"></i>Flagged</span></div>
+          <div class="prog"><span id="progBar" style="width:0"></span></div>
+          <p class="note" id="progTxt" style="margin:8px 0 0"></p>
+        </div>
+        <button class="btn main" id="submitBtn">Review and submit</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="vDone" class="hide">
+    <div class="res">
+      <div>
+        <div class="big" id="rPct"></div>
+        <p class="verdict" id="rVerdict"></p>
+        <p id="rLine" style="margin:4px 0 18px"></p>
+        <div class="panel">
+          <h2>Save your results</h2>
+          <p class="note" style="margin:0 0 10px">Copy a summary of your score and wrong answers (with your picks) to keep in your own error log.</p>
+          <div class="bar" style="margin-top:0;justify-content:flex-start">
+            <button class="btn main" id="copySum">Copy results summary</button>
+            <button class="btn" id="copyCsv">Copy all 60 as CSV</button>
+            <button class="btn" id="retake">Retake</button>
+          </div>
+          <p class="note" id="copyMsg" style="margin:8px 0 0" aria-live="polite"></p>
+          <textarea id="copyBox" class="hide" rows="6" style="width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace" readonly></textarea>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>By difficulty</h2>
+        <div class="rows" id="byDiff"></div>
+        <h2 style="margin-top:20px">By section</h2>
+        <div class="rows" id="bySec"></div>
+        <p class="note" style="margin:12px 0 0">The black tick on each bar marks 75%.</p>
+      </div>
+    </div>
+    <h2 style="font-size:26px;margin:32px 0 0">Review every question</h2>
+    <div class="filters" id="filters">
+      <button class="btn" data-f="wrong" aria-pressed="true">Wrong or blank</button>
+      <button class="btn" data-f="flag" aria-pressed="false">Flagged</button>
+      <button class="btn" data-f="all" aria-pressed="false">All 60</button>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+{
+const SEC={C:"What is Cloud Computing",G:"Global Infrastructure basics",S:"Shared Responsibility Model",A:"Architecting & Ecosystem"};
+const DIF={E:"Easy",M:"Medium",H:"Hard"};
+// [section, difficulty, question, options, correct indexes, explanation]
+const Q=[
+["C","E","Which statement BEST describes cloud computing?",["On-demand delivery of IT resources over the internet with pay-as-you-go pricing","Renting a dedicated data center under a multi-year contract","Buying servers in advance and hosting them in a colocation facility","Running applications only on employees' local computers"],[0],"Cloud computing is on-demand delivery of compute, storage, databases and other IT resources through a cloud platform, paying only for what you use."],
+["G","E","What is an AWS Region?",["A physical location in the world that contains multiple, isolated Availability Zones","A single data center that hosts one customer's resources","A cache location used only by Amazon CloudFront","A group of AWS accounts managed together"],[0],"A Region is a geographic area (e.g. ap-southeast-2, Sydney) made up of multiple isolated Availability Zones. Cache sites are edge locations; grouped accounts are AWS Organizations."],
+["S","M","Under the shared responsibility model, which TWO are AWS's responsibility? (Select TWO)",["Physical security of AWS data centers","Configuring security group rules","Maintaining the hardware and global infrastructure that runs AWS services","Encrypting the customer's application data","Creating IAM users and policies"],[0,2],"AWS is responsible for security OF the cloud: facilities, hardware, the global network and the software that runs AWS services. Security groups, encryption choices and IAM are the customer's job (security IN the cloud)."],
+["A","M","A company wants its workloads to recover automatically from failure, to test recovery procedures and to scale horizontally to avoid single points of failure. Which Well-Architected pillar do these principles belong to?",["Performance Efficiency","Reliability","Operational Excellence","Cost Optimization"],[1],"Reliability: test recovery procedures, automatically recover from failure, scale horizontally, stop guessing capacity, manage change in automation."],
+["C","M","A retailer buys enough servers to handle its holiday peak, and most of them sit idle for the rest of the year. Which advantage of cloud computing addresses this problem MOST directly?",["Go global in minutes","Stop guessing capacity","Benefit from massive economies of scale","Stop spending money running and maintaining data centers"],[1],"Stop guessing capacity: on AWS you scale up and down with actual demand instead of sizing for the peak and paying for idle hardware."],
+["C","E","A company keeps some applications in its own data center and runs others on AWS, with the two environments connected. Which cloud deployment model is this?",["Public cloud","Private cloud","Hybrid cloud","Multi-tenant cloud"],[2],"Hybrid cloud keeps some servers on-premises and extends other capabilities into the cloud, often for control of sensitive assets plus cloud flexibility."],
+["G","E","What is an AWS Availability Zone?",["One or more discrete data centers with redundant power, networking and connectivity within a Region","A CloudFront edge location for caching content","A separate AWS account used for testing","A Region located on another continent"],[0],"An AZ is one or more discrete data centers with redundant power, networking and connectivity. Each Region has multiple AZs (usually 3)."],
+["A","E","Which free AWS tool lets a company review its workloads against the six pillars of the Well-Architected Framework?",["AWS Well-Architected Tool","AWS Trusted Advisor","AWS Cost Explorer","AWS Config"],[0],"The Well-Architected Tool is free: answer questions about a workload, review them against the 6 pillars, and get advice and a report. Trusted Advisor checks your account, not a workload review against the pillars."],
+["C","M","Which TWO are characteristics of cloud computing? (Select TWO)",["On-demand self service","Long-term fixed hardware contracts","Broad network access","Manual provisioning through a sales team","Dedicated single-tenant hardware for every customer"],[0,2],"The 5 characteristics: on-demand self service, broad network access, multi-tenancy and resource pooling, rapid elasticity and scalability, and measured service."],
+["S","E","Which of the following is the CUSTOMER's responsibility under the shared responsibility model?",["Managing customer data and who can access it","Physical security of AWS facilities","Replacing failed disks in AWS data centers","Maintaining the virtualization layer (hypervisor)"],[0],"The customer is always responsible for their own data and access to it (security IN the cloud). Facilities, hardware and the hypervisor belong to AWS."],
+["C","M","AWS can offer lower prices because it combines the usage of hundreds of thousands of customers. Which advantage of cloud computing does this describe?",["Benefit from massive economies of scale","Trade fixed expense for variable expense","Increase speed and agility","Go global in minutes"],[0],"Economies of scale: AWS's aggregate usage lets it buy and run infrastructure more cheaply, and it passes the savings on as lower prices."],
+["G","H","For legal reasons, a company's customer data must never be stored outside Germany. What should the company do?",["Deploy its resources in an AWS Region located in Germany, because AWS does not move data out of a Region unless the customer does","Use CloudFront edge locations in Germany to store the data","Use any Region and enable encryption at rest","Use AWS Global Accelerator with German IP addresses"],[0],"Compliance is the first Region-selection factor: data never leaves a Region without your explicit permission, so choose a Region in Germany (eu-central-1, Frankfurt). Encryption doesn't change where data is stored."],
+["A","M","Which Well-Architected pillar includes these design principles: perform operations as code, make frequent, small, reversible changes, and learn from all operational failures?",["Operational Excellence","Reliability","Security","Sustainability"],[0],"Operational Excellence: operations as code, frequent small reversible changes, refine procedures often, anticipate failure, learn from failures."],
+["C","E","Which AWS service is an example of Infrastructure as a Service (IaaS)?",["Amazon EC2","Gmail","AWS Elastic Beanstalk","Amazon Rekognition"],[0],"EC2 gives you the building blocks (virtual servers, networking, storage) and is the classic IaaS example. Elastic Beanstalk is PaaS; Rekognition and Gmail are SaaS."],
+["S","M","A company runs its application on Amazon EC2. Who is responsible for applying security patches to the instance's guest operating system?",["The customer","AWS","AWS, but only for Windows instances","The AWS Partner that published the AMI"],[0],"On EC2 the customer manages the guest OS, including patches and updates, plus security groups and software installed. AWS manages the hardware and host."],
+["A","H","Which TWO are design principles of the Security pillar of the Well-Architected Framework? (Select TWO)",["Implement a strong identity foundation","Use long-term access keys to simplify access","Apply security at all layers","Make large, infrequent changes","Keep all data in a single Availability Zone to reduce exposure"],[0,2],"Security pillar principles include a strong identity foundation (least privilege, no long-term credentials), traceability, security at all layers, automating security, protecting data in transit and at rest, keeping people away from data, and preparing for security events."],
+["C","H","Developers used to wait six weeks for new servers. On AWS they launch test environments in minutes and try new ideas quickly. Which advantage of cloud computing is this?",["Increase speed and agility","Benefit from massive economies of scale","Stop guessing capacity","Trade capital expense for variable expense"],[0],"Speed and agility: new IT resources are a click away, cutting the time to get resources from weeks to minutes. It's about speed of experimenting, not cost or capacity."],
+["G","M","A company in Sydney serves customers who are almost all in Australia and wants the lowest possible latency. Which Region-selection factor is it applying?",["Proximity to customers","Compliance","Pricing","Service availability"],[0],"The four factors are compliance, proximity (latency), available services and pricing. Being close to users reduces latency."],
+["C","M","A developer wants to upload application code while the provider handles capacity provisioning, load balancing, scaling and the operating system. Which cloud model and AWS example fit BEST?",["Platform as a Service (PaaS), such as AWS Elastic Beanstalk","Infrastructure as a Service (IaaS), such as Amazon EC2","Software as a Service (SaaS), such as Amazon Rekognition","On-premises, such as a VMware cluster"],[0],"PaaS removes the need to manage underlying infrastructure so you focus on deploying and managing your app. Elastic Beanstalk is AWS's PaaS example."],
+["S","H","A company uses Amazon RDS for its database. Which task is the CUSTOMER's responsibility?",["Configuring security group rules and managing database users and permissions","Patching the operating system of the database host","Replacing failed storage hardware","Securing the physical host the database runs on"],[0],"With RDS, AWS manages the underlying instance, OS and database patching and hardware. The customer handles security group rules, in-database users and permissions, public vs private access, SSL enforcement and encryption settings."],
+["A","M","Which Well-Architected pillar includes these principles: adopt a consumption model, measure overall efficiency, and analyse and attribute expenditure using tags?",["Cost Optimization","Performance Efficiency","Reliability","Operational Excellence"],[0],"Cost Optimization: pay only for what you use, measure efficiency, stop spending on data center operations, analyse and attribute spend (tags), use managed services."],
+["C","H","Which TWO are among AWS's six advantages of cloud computing? (Select TWO)",["Trade variable expense for capital expense","Stop spending money running and maintaining data centers","Go global in minutes","A guaranteed 100% uptime for every service","No security configuration is needed"],[1,2],"The six advantages: trade CAPITAL expense for VARIABLE expense (option A has it backwards), economies of scale, stop guessing capacity, speed and agility, stop spending money on data centers, go global in minutes."],
+["G","M","Why would a company deploy its application across multiple Availability Zones in a Region?",["To stay available if one data center or Availability Zone fails","To reduce data transfer charges","To distribute content to every continent automatically","To meet data residency laws in another country"],[0],"High availability means running in at least 2 AZs so the app survives the loss of a data center. AZ-to-AZ traffic actually costs a little; global delivery is CloudFront; residency is about the Region."],
+["G","H","Which TWO are factors a company should consider when choosing an AWS Region? (Select TWO)",["Compliance and data governance requirements","The number of IAM users in the account","Proximity to its customers","The length of its S3 bucket names","Whether the root user has MFA enabled"],[0,2],"The four Region factors are compliance, proximity to customers, available services and pricing. IAM is global, and bucket names and MFA have nothing to do with Region choice."],
+["A","M","A company breaks a growing monolithic application into smaller components so that a change or failure in one component does not cascade to the others. Which design principle is this?",["Loose coupling","Disposable resources","Vertical scaling","Stop guessing capacity"],[0],"Loose coupling: break the monolith into smaller, loosely coupled components so failures and changes don't cascade."],
+["C","M","Under AWS's pay-as-you-go pricing fundamentals, which of the following is generally FREE?",["Data transferred into AWS from the internet","Data transferred out of AWS to the internet","Compute time used by EC2 instances","Data stored in Amazon S3"],[0],"You pay for compute time, for storage, and for data transfer OUT. Data transfer IN to AWS is free."],
+["S","M","In the shared responsibility model, what does \"security OF the cloud\" refer to?",["AWS protecting the infrastructure that runs all AWS services","The customer encrypting its own data","The customer managing IAM users and roles","Third-party auditors certifying the customer's applications"],[0],"Security OF the cloud = AWS (hardware, software, networking, facilities). Security IN the cloud = the customer (data, configuration, IAM, encryption)."],
+["A","H","Which Well-Architected pillar includes these principles: democratize advanced technologies, go global in minutes, use serverless architectures, experiment more often, and mechanical sympathy?",["Performance Efficiency","Operational Excellence","Cost Optimization","Reliability"],[0],"Performance Efficiency: use advanced tech as services, go global in minutes, serverless, experiment more often, mechanical sympathy (know all the AWS services)."],
+["C","M","Many customers share the same physical AWS infrastructure while their resources stay secure and separate. Which characteristic of cloud computing is this?",["Multi-tenancy and resource pooling","Broad network access","Measured service","On-demand self service"],[0],"Multi-tenancy and resource pooling: multiple customers share the same infrastructure and applications with security and privacy."],
+["A","E","What does the AWS Cloud Adoption Framework (AWS CAF) help organizations do?",["Build and execute a plan for their digital transformation using AWS best practices","Review a single workload against the six Well-Architected pillars","Estimate their monthly AWS bill","Detect security threats in their accounts"],[0],"CAF helps you plan and execute a digital transformation through AWS, built from lessons learned from thousands of customers. Reviewing a workload against pillars is the Well-Architected Tool."],
+["S","H","A company builds an application with AWS Lambda. Which of the following is the CUSTOMER's responsibility?",["The function code and the IAM permissions it uses","Patching the operating system that runs the functions","Adding servers when traffic increases","Maintaining the physical network"],[0],"With serverless services AWS manages the OS, scaling and infrastructure. The customer still owns its code, data and IAM permissions."],
+["G","H","Which statement about Availability Zones is correct?",["AZs in a Region are physically separated to isolate failures and are connected by high-bandwidth, low-latency networking","Each AZ is always exactly one data center","An AZ can span multiple Regions","AZs in a Region share a single power source to reduce cost"],[0],"AZs are one or more discrete data centers each, isolated from each other's disasters, and linked with high-bandwidth, ultra-low-latency networking. An AZ belongs to one Region."],
+["C","M","Which TWO software licensing models can customers use when running software on AWS? (Select TWO)",["License included, where the license cost is part of the hourly price","Bring your own license (BYOL)","AWS provides all third-party software free of charge","Licenses must be bought per Region from AWS Support","Commercial software licenses are not allowed on AWS"],[0,1],"Cloud economics includes licensing: use license-included instances (e.g. Windows or SQL Server in the hourly rate) or bring your own licenses (BYOL), for example on Dedicated Hosts for per-socket licences."],
+["A","H","Which AWS CAF perspective focuses on culture, organizational structure, leadership and workforce?",["People","Governance","Business","Operations"],[0],"The People perspective is the bridge between technology and business: culture, organizational structure, leadership and workforce."],
+["C","E","Which is a common problem with traditional on-premises IT that cloud computing helps solve?",["Buying and installing new hardware takes weeks, and scaling is limited","Data can't be stored on disks","Applications can't be accessed over a network","Software can't be installed on servers"],[0],"Traditional IT means paying for rent, power, cooling and maintenance, slow hardware replacement, limited scaling, a 24/7 team, and handling disasters yourself."],
+["G","E","What are AWS edge locations mainly used for?",["Caching and delivering content to users with lower latency, for example with Amazon CloudFront","Running Amazon RDS databases","Storing Amazon EBS snapshots","Hosting the IAM service"],[0],"Edge locations (Points of Presence) bring content closer to users with lower latency. They're used by CloudFront and other edge services."],
+["S","H","Which TWO are shared controls that apply to both AWS and the customer? (Select TWO)",["Patch management","Physical access to data centers","Configuration management","Decommissioning AWS storage hardware","Classifying the customer's application data"],[0,2],"Shared controls are patch management, configuration management, and awareness and training: AWS does it for its infrastructure, the customer for its own guest OS, apps and configuration."],
+["A","M","Which Well-Architected pillar focuses on minimizing environmental impact, maximizing utilization and adopting more efficient hardware such as AWS Graviton?",["Sustainability","Cost Optimization","Performance Efficiency","Reliability"],[0],"Sustainability: understand your impact, set goals, maximize utilization, use new efficient hardware and software, use managed services, reduce downstream impact."],
+["C","M","Customers are billed according to the resources they actually consume, which are tracked automatically. Which characteristic of cloud computing is this?",["Measured service","Rapid elasticity","Broad network access","Resource pooling"],[0],"Measured service: usage is measured and you pay for what you use."],
+["A","H","In which AWS CAF transformation phase does an organization identify capability gaps across the six perspectives and create an action plan?",["Align","Envision","Launch","Scale"],[0],"The phases are Envision (show how cloud accelerates outcomes), Align (find capability gaps, build an action plan), Launch (pilots in production) and Scale (expand pilots)."],
+["S","M","A company stores data in Amazon S3. Which task is the customer's responsibility?",["Configuring bucket policies and enabling encryption","Ensuring the durability of the storage hardware","Keeping one customer's data separate from another's","Securing the facilities that house the storage"],[0],"For S3 the customer handles bucket configuration, bucket policies and public settings, IAM, and enabling encryption. AWS handles storage infrastructure, durability and separation between customers."],
+["C","H","A startup's EC2 fleet automatically grows during a flash sale and shrinks afterwards, with no manual action, so it pays only for what it needs. Which cloud concept does this BEST describe?",["Elasticity","Agility","High availability","Vertical scaling"],[0],"Elasticity = automatically scaling out and in with demand. Agility (resources in minutes) is the usual distractor. Re-test from your error log."],
+["A","E","Where can a company find and buy third-party software, such as custom AMIs and SaaS products, with the charges added to its AWS bill?",["AWS Marketplace","AWS re:Post","AWS Artifact","AWS Service Catalog"],[0],"AWS Marketplace is a digital catalog of third-party listings (AMIs, CloudFormation templates, SaaS, containers); purchases go on your AWS bill."],
+["G","M","A company's preferred Region doesn't offer a new AWS service its application needs. Which Region-selection factor is this?",["Available services","Compliance","Proximity to customers","Pricing"],[0],"Not every service or feature is available in every Region, so available services is one of the four Region-selection factors."],
+["A","H","Which TWO are technical perspectives of the AWS Cloud Adoption Framework? (Select TWO)",["Business","Platform","People","Operations","Governance"],[1,3],"CAF has 6 perspectives. Business capabilities: Business, People, Governance. Technical capabilities: Platform, Security, Operations."],
+["C","E","A company uses Gmail and Zoom, which are complete products run and managed entirely by their providers. Which cloud computing model is this?",["Software as a Service (SaaS)","Platform as a Service (PaaS)","Infrastructure as a Service (IaaS)","Hybrid cloud"],[0],"SaaS is a completed product that the provider runs and manages; you just use it."],
+["S","M","Who is responsible for securely decommissioning storage devices in AWS data centers when they reach the end of their life?",["AWS","The customer","The customer's AWS Partner","It is a shared control split equally"],[0],"Hardware and its disposal are part of the infrastructure, so they're AWS's responsibility (security OF the cloud)."],
+["A","M","Which AWS resource offers community Q&A with crowd-sourced, expert-reviewed answers, and replaced the original AWS Forums?",["AWS re:Post","AWS Professional Services","AWS Artifact","AWS Managed Services"],[0],"re:Post is AWS's community Q&A. Unanswered questions from Premium Support customers go to AWS Support engineers. It's not for time-sensitive or proprietary questions."],
+["C","H","In the Infrastructure as a Service (IaaS) model, which layers does the customer manage?",["The operating system, runtime, middleware, applications and data","Only the applications; everything else is managed by the provider","The physical servers and storage","The virtualization layer and data center networking"],[0],"In IaaS the provider manages networking, storage, servers and virtualization. The customer manages the OS, middleware, runtime, data and applications."],
+["A","M","Which AWS offering provides a team of AWS experts who operate a customer's infrastructure, handling monitoring, patch management, change requests and backups?",["AWS Managed Services (AMS)","AWS Professional Services","AWS Training Partners","AWS re:Post"],[0],"AMS is a team of AWS experts that manages and operates your infrastructure for security, reliability and availability, 24/365. Professional Services help with projects alongside your team."],
+["G","M","Which TWO are benefits of deploying an application across multiple Availability Zones? (Select TWO)",["Higher availability if one data center fails","Lower data transfer costs between AZs","Fault tolerance against a power or network failure in one location","Automatic replication of data to other Regions","No need to take backups"],[0,2],"Multi-AZ gives high availability and fault tolerance, because AZs are isolated from each other's failures. Cross-AZ traffic costs a little, it doesn't copy data to other Regions, and backups are still needed."],
+["A","H","A company needs a professional services firm to help design and migrate its workloads to AWS. Which type of AWS Partner Network (APN) partner should it look for?",["APN Consulting Partner","APN Technology Partner","AWS Marketplace seller","AWS re:Post community expert"],[0],"Consulting Partners are professional services firms that help you build on AWS. Technology Partners provide hardware, connectivity and software."],
+["C","M","What does \"trade capital expense for variable expense\" mean?",["Pay for IT as you consume it, instead of investing heavily in data centers and servers upfront","Pay for three years of servers in advance to get a discount","Buy your own hardware and depreciate it over time","Pay a fixed monthly fee no matter how much you use"],[0],"Trading CAPEX for OPEX means paying on demand rather than owning hardware, which reduces Total Cost of Ownership (TCO)."],
+["A","M","What does right sizing mean on AWS?",["Matching instance types and sizes to workload requirements at the lowest possible cost, starting small","Always choosing the largest instance type to be safe","Reserving capacity for three years before migrating","Moving all workloads into one Availability Zone"],[0],"Right sizing matches resources to real performance and capacity needs at the lowest cost. Since scaling up is easy, start small, and right-size before and continuously after migration (CloudWatch, Cost Explorer, Trusted Advisor)."],
+["A","M","A company plans to migrate its servers to AWS exactly as they are, without changing or optimizing them for the cloud. Which migration strategy is this?",["Rehost (lift and shift)","Replatform","Refactor","Repurchase"],[0],"Rehost = lift and shift, often with AWS Application Migration Service. It can save up to 30% without any cloud optimization."],
+["A","H","During migration, a company moves its self-managed database to Amazon RDS while keeping the rest of the application architecture the same. Which migration strategy is this?",["Replatform (lift and reshape)","Rehost (lift and shift)","Refactor (re-architect)","Retain"],[0],"Replatform keeps the core architecture but adopts some cloud optimizations, such as a managed database (RDS) or Elastic Beanstalk."],
+["A","H","Which AWS CAF perspective helps ensure that cloud investments accelerate the organization's digital transformation ambitions and business outcomes?",["Business","Governance","Platform","Operations"],[0],"Business perspective: cloud investments accelerate digital transformation and business outcomes. Governance orchestrates initiatives and minimizes transformation risk."],
+["S","E","Which activity is prohibited by the AWS Acceptable Use Policy?",["Sending unsolicited bulk email (spam) from AWS resources","Hosting a public website","Storing backups in Amazon S3","Running machine learning training jobs"],[0],"The AUP prohibits illegal, harmful or offensive use, security violations, network abuse and email or message abuse (spam)."],
+["A","M","Where can a company find vetted, pre-built reference implementations for common workloads, such as live streaming on AWS?",["AWS Solutions Library","AWS Marketplace","AWS Artifact","AWS Well-Architected Tool"],[0],"The AWS Solutions Library (formerly Quick Starts) offers vetted technology solutions you can deploy."],
+["C","H","When a company moves from its own data center to AWS, which TWO costs are typically reduced or eliminated? (Select TWO)",["Data center power, cooling and floor space","Large upfront hardware purchases","All software licensing costs","The need to secure its own data","The need to train staff"],[0,1],"You stop paying upfront for hardware (CAPEX to OPEX) and for running data centers. Licensing still applies, the customer still secures its data, and training is still needed."]
+];
+// shuffle each question's options with a fixed seed so letters are stable between visits
+{let s=20261122;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(const q of Q){const ord=q[3].map((o,k)=>k);for(let k=ord.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
+q[3]=ord.map(k=>q[3][k]);q[4]=q[4].map(c=>ord.indexOf(c)).sort()}}
+const N=Q.length,LIM=83*60*1000,KEY="d1mock-v1";
+const L=i=>"ABCDE"[i];
+const $=id=>document.getElementById(id);
+let st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.phase)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+const fmt=ms=>{ms=Math.max(0,ms);const t=Math.round(ms/1000);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const right=i=>{const a=(st.ans[i]||[]).slice().sort(),c=Q[i][4];return a.length===c.length&&a.every((v,k)=>v===c[k])};
+const multi=i=>Q[i][4].length>1;
+
+function cover(){
+  const rows=Object.keys(SEC).map(k=>{const n=Q.filter(q=>q[0]===k).length;return `<div class="row"><span>${SEC[k]}</span><div class="tr"><span style="width:${n/N*100*2.6}%"></span></div><span class="v">${n} q</span></div>`});
+  $("coverRows").innerHTML=rows.join("");
+}
+function show(v){for(const x of ["vStart","vExam","vDone"])$(x).classList.toggle("hide",x!==v)}
+function renderQ(){
+  const i=st.cur,q=Q[i],m=multi(i),a=st.ans[i]||[];
+  $("qNum").textContent=`Question ${i+1} of ${N}`;
+  $("qType").innerHTML=m?'<span class="pick">Select TWO</span>':"Select ONE";
+  $("qText").textContent=q[2];
+  $("qOpts").innerHTML=q[3].map((o,k)=>`<li><label class="opt${a.includes(k)?" on":""}"><input type="${m?"checkbox":"radio"}" name="o" id="o${k}" value="${k}"${a.includes(k)?" checked":""}><b>${L(k)}.</b><span></span></label></li>`).join("");
+  [...$("qOpts").querySelectorAll("span")].forEach((s,k)=>s.textContent=q[3][k]);
+  $("flagBtn").setAttribute("aria-pressed",!!st.flag[i]);
+  $("flagBtn").textContent=st.flag[i]?"Flagged":"Flag for review";
+  $("prevBtn").disabled=i===0;
+  $("nextBtn").textContent=i===N-1?"Review and submit":"Next";
+  $("dlg").classList.add("hide");
+  renderNav();
+}
+function renderNav(){
+  $("nav").innerHTML=Q.map((q,i)=>`<button data-i="${i}" class="${(st.ans[i]||[]).length?"ans":""} ${st.flag[i]?"fl":""} ${i===st.cur?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  const n=Object.values(st.ans).filter(a=>a.length).length;
+  $("progBar").style.width=n/N*100+"%";
+  $("progTxt").textContent=`${n} of ${N} answered · ${Object.values(st.flag).filter(Boolean).length} flagged`;
+}
+function tick(){
+  if(st.phase==="exam"){
+    const left=st.end-Date.now();
+    $("clockLbl").textContent="Time left";
+    $("clockVal").textContent=fmt(left);
+    $("clock").classList.toggle("low",left<10*60*1000);$("qClock").textContent=fmt(left)+" left";$("qClock").style.color=left<10*60*1000?"var(--red)":"";
+    if(left<=0)finish();
+  }else if(st.phase==="done"){
+    $("clockLbl").textContent="Time used";$("clockVal").textContent=fmt(st.fin-st.start);$("clock").classList.remove("low");
+  }else{$("clockLbl").textContent="Time allowed";$("clockVal").textContent="83:00"}
+}
+function ask(){
+  const un=Q.map((q,i)=>i).filter(i=>!(st.ans[i]||[]).length),fl=Q.map((q,i)=>i).filter(i=>st.flag[i]);
+  $("dlgText").textContent=(un.length?`${un.length} unanswered (${un.slice(0,12).map(i=>i+1).join(", ")}${un.length>12?"…":""}). `:"Every question is answered. ")+(fl.length?`${fl.length} flagged (${fl.map(i=>i+1).join(", ")}).`:"Nothing flagged.")+" Blank answers count as wrong.";
+  $("dlg").classList.remove("hide");
+}
+function finish(){st.phase="done";st.fin=Math.min(Date.now(),st.end);save();results();tick()}
+function bar(label,c,t){const p=t?c/t*100:0;return `<div class="row"><span>${label}</span><div class="tr"><span class="${p<75?"w":""}" style="width:${p}%"></span><i class="mark" style="left:75%"></i></div><span class="v">${c}/${t}</span></div>`}
+function results(){
+  show("vDone");
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,p=Math.round(c/N*100);
+  $("rPct").textContent=p+"%";
+  $("rVerdict").innerHTML=p>=75?'<span class="pass">On track to pass</span>':'<span class="fail">Below the 75% target</span>';
+  $("rLine").textContent=`${c} of ${N} correct · time used ${fmt(st.fin-st.start)} of 83:00`;
+  $("byDiff").innerHTML=["E","M","H"].map(d=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===d);return bar(DIF[d],ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  $("bySec").innerHTML=Object.keys(SEC).map(s=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][0]===s);return bar(SEC[s].replace("Global Infrastructure basics","Global infra").replace("Shared Responsibility Model","Shared resp.").replace("What is Cloud Computing","Cloud basics").replace("Architecting & Ecosystem","Architecting"),ix.filter(i=>ok[i]).length,ix.length)}).join("");
+  for(const b of $("filters").children)b.setAttribute("aria-pressed",b.dataset.f===st.filt);
+  const ix=Q.map((q,i)=>i).filter(i=>st.filt==="all"||(st.filt==="flag"?st.flag[i]:!ok[i]));
+  $("review").innerHTML=ix.length?ix.map(i=>{const q=Q[i],a=st.ans[i]||[];return `<article class="rv"><div><span class="tag ${ok[i]?"ok":"no"}">${ok[i]?"Correct":a.length?"Wrong":"Blank"}</span><span class="tag">Q${i+1}</span><span class="tag">${DIF[q[1]]}</span><span class="tag">${SEC[q[0]]}</span>${multi(i)?'<span class="tag">Select TWO</span>':""}${st.flag[i]?'<span class="tag no">Flagged</span>':""}</div><h3 data-t="${i}"></h3><ol>${q[3].map((o,k)=>`<li class="${q[4].includes(k)?"c":a.includes(k)?"x":""}" data-o="${i}-${k}"></li>`).join("")}</ol><p class="exp" data-e="${i}"></p></article>`}).join(""):'<p class="note">Nothing here.</p>';
+  for(const h of $("review").querySelectorAll("[data-t]"))h.textContent=Q[h.dataset.t][2];
+  for(const li of $("review").querySelectorAll("[data-o]")){const [i,k]=li.dataset.o.split("-").map(Number),a=st.ans[i]||[];li.textContent=`${L(k)}. ${Q[i][3][k]}${Q[i][4].includes(k)?"  (correct)":""}${a.includes(k)?"  (your pick)":""}`}
+  for(const e of $("review").querySelectorAll("[data-e]"))e.textContent=Q[e.dataset.e][5];
+}
+function summary(){
+  const ok=Q.map((q,i)=>right(i)),c=ok.filter(Boolean).length,d=new Date(st.fin).toISOString().slice(0,10);
+  const by=k=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i][1]===k);return `${DIF[k]} ${ix.filter(i=>ok[i]).length}/${ix.length}`};
+  const wr=Q.map((q,i)=>i).filter(i=>!ok[i]).map(i=>`Q${i+1} [${DIF[Q[i][1]]}, ${SEC[Q[i][0]]}]: picked ${(st.ans[i]||[]).map(L).join(",")||"blank"}, answer ${Q[i][4].map(L).join(",")}`);
+  return `Domain 1 mock exam (Cloud Concepts), ${d}\nScore ${c}/${N} (${Math.round(c/N*100)}%), time used ${fmt(st.fin-st.start)} of 83:00\n${by("E")} · ${by("M")} · ${by("H")}\nWrong or blank (${wr.length}):\n${wr.join("\n")}`;
+}
+function csv(){
+  const e=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const h="Q#,Section,Difficulty,Type,Question,A,B,C,D,E,Answer,My choice,Result,Explanation";
+  return h+"\n"+Q.map((q,i)=>[i+1,q[0]&&SEC[q[0]],DIF[q[1]],multi(i)?"Select TWO":"Single",q[2],...[0,1,2,3,4].map(k=>q[3][k]||""),q[4].map(L).join(","),(st.ans[i]||[]).map(L).join(","),right(i)?"Correct":"Wrong",q[5]].map(e).join(",")).join("\n");
+}
+async function copy(t,msg){
+  try{await navigator.clipboard.writeText(t);$("copyMsg").textContent=msg;$("copyBox").classList.add("hide")}
+  catch(err){$("copyBox").value=t;$("copyBox").classList.remove("hide");$("copyBox").select();$("copyMsg").textContent="Your browser blocked copying, so the text is in the box below: select it and copy."}
+}
+
+$("startBtn").onclick=()=>{st={phase:"exam",cur:0,ans:{},flag:{},start:Date.now(),end:Date.now()+LIM,fin:0,filt:"wrong"};save();show("vExam");renderQ();tick()};
+$("qOpts").onchange=e=>{const k=+e.target.value,i=st.cur;if(multi(i)){const a=new Set(st.ans[i]||[]);e.target.checked?a.add(k):a.delete(k);st.ans[i]=[...a].sort()}else st.ans[i]=[k];save();for(const l of $("qOpts").querySelectorAll(".opt"))l.classList.toggle("on",l.querySelector("input").checked);renderNav()};
+$("prevBtn").onclick=()=>{if(st.cur>0){st.cur--;save();renderQ()}};
+$("nextBtn").onclick=()=>{if(st.cur<N-1){st.cur++;save();renderQ()}else ask()};
+$("flagBtn").onclick=()=>{st.flag[st.cur]=!st.flag[st.cur];save();renderQ()};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){st.cur=+b.dataset.i;save();renderQ();if(innerWidth<900)$("qText").scrollIntoView({block:"center"})}};
+$("submitBtn").onclick=()=>{renderQ();ask();$("dlg").scrollIntoView({block:"nearest"})};
+$("dlgBack").onclick=()=>$("dlg").classList.add("hide");
+$("dlgGo").onclick=finish;
+$("filters").onclick=e=>{const b=e.target.closest("button");if(b){st.filt=b.dataset.f;save();results()}};
+$("copySum").onclick=()=>copy(summary(),"Summary copied. Paste it into the chat.");
+$("copyCsv").onclick=()=>copy(csv(),"CSV copied: all 60 questions with your choices.");
+$("retake").onclick=()=>{st={phase:"start",cur:0,ans:{},flag:{},end:0,start:0,fin:0,filt:"wrong"};save();show("vStart");tick()};
+
+cover();
+if(st.phase==="exam"){if(Date.now()>=st.end)finish();else{show("vExam");renderQ()}}
+else if(st.phase==="done")results();
+else show("vStart");
+tick();
+const timer=setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
